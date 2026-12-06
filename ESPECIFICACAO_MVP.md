@@ -210,11 +210,13 @@ Todas as tabelas de negócio têm `negocio_id`, com RLS isolando cada negócio, 
 | `contas` | Titular, plano (futuro) |
 | `membros` | Usuário × conta, papel |
 | `negocios` | Conta, nome, nicho, cidade, modo de operação |
-| `anamnese_perguntas` | Bloco, ordem, texto, ajuda, tipo de resposta, nicho (opcional, para perguntas só de um nicho), versão, ativa |
-| `mapas` | Negócio, versão, conteúdo (JSON por bloco), quem alterou, quando |
-| `perfis_publico` | Negócio, nome do perfil, dados do perfil (JSON) |
+| `anamnese_blocos` | Chave, ordem, título, descrição, ativo (base global, editada pelo superadmin) |
+| `anamnese_perguntas` | Bloco, chave estável, ordem, texto, ajuda, tipo de resposta, opções, obrigatória, nicho (opcional, para perguntas só de um nicho), versão (sobe sozinha quando muda texto, tipo ou opções), ativa |
+| `anamnese_respostas` | Negócio, pergunta, valor (JSON), versão da pergunta respondida, quem e quando. Gravadas só pela função `salvar_resposta()` |
+| `mapas` | Negócio, versão, conteúdo (retrato JSON das respostas, dos campos do negócio e dos serviços, com as lacunas), observação, quem publicou, quando. Imutável: só nasce pela função `publicar_mapa()` |
+| `perfis_publico` | Na etapa 2, é uma pergunta do tipo "lista" da anamnese (bloco 2). Vira tabela própria se o gerador ou a biblioteca precisarem |
 | `servicos` | Negócio, nome, profissão de quem executa, conselho, responsável técnico e registro (necessário na clínica; na Awake, um serviço por modalidade) |
-| `provas` | Negócio, tipo, descrição, arquivo ou link, real e autorizado (sim/não) |
+| `provas` | Na etapa 2, são perguntas do tipo "lista" da anamnese (bloco 7: provas e casos, com "real" e "autorizada"). Vira tabela própria quando houver envio de arquivo |
 | `referencias` | Negócio, link, plataforma, nicho de origem, origem da ficha (manual ou análise automática), ficha (JSON: gancho, formato, emoção, ideia central, por que funcionou, números visíveis), arquivo (temporário), status da análise, data de apagamento |
 | `geracoes` | Negócio, versão do mapa usada, tipo, pedido, ciclo, custo |
 | `ciclos` | Negócio, início, fim previsto, status |

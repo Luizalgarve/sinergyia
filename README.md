@@ -39,7 +39,7 @@ Para recriar o banco do zero (apaga os dados locais e reaplica as migrações): 
 
 | Comando | O que confere | Precisa de |
 |---|---|---|
-| `npm run testar-rls` | Isolamento no banco: RLS, permissões e funções, simulando o Supabase num Postgres dentro do Node | Nada (sem Docker) |
+| `npm run testar-rls` | Isolamento no banco (RLS, permissões e funções) das etapas 1 e 2, simulando o Supabase num Postgres dentro do Node: 83 verificações | Nada (sem Docker) |
 | `npm run testar-isolamento` | O mesmo com login de verdade e pela API | Supabase local rodando e `server/.env` preenchido |
 | `npm run typecheck` | Tipos do painel e da API | Nada |
 
@@ -51,4 +51,7 @@ Toda migração nova precisa passar no `testar-rls` antes de ir para o Git.
 - Sem login (anon), nenhuma tabela é acessível.
 - Contas e membros só nascem pela função `criar_conta()`.
 - As permissões de UPDATE são dadas por coluna: o usuário nunca muda dono, conta ou papel.
-- O superadmin só lê pelo painel; ações dele passam pela API.
+- O superadmin lê os dados dos clientes, mas não os altera pelo painel. Ele escreve só na base global (blocos e perguntas da anamnese).
+- Respostas e versões do mapa só são gravadas pelas funções `salvar_resposta()` e `publicar_mapa()`.
+
+Observação: sem o `web/.env.local`, o `npm run build` do painel gera um pacote quase vazio (o Vite descarta o código depois da checagem das chaves do Supabase). Para o build valer, as variáveis precisam estar definidas.

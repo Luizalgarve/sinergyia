@@ -206,6 +206,137 @@ async function main() {
   await esperarNada('Superadmin', 'não altera negócio de cliente pelo painel', superadmin, `UPDATE public.negocios SET nome = 'x' WHERE id = $1`, [negocioA])
 
   // -------------------------------------------------------------------------
+  // Etapa 2: perguntas da anamnese (base global)
+  // -------------------------------------------------------------------------
+
+  const pergunta = async (chave: string) =>
+    (await db.query<{ id: string }>('SELECT id FROM public.anamnese_perguntas WHERE chave = $1', [chave])).rows[0].id
+  const pQuemE = await pergunta('quem_e_voce')
+  const pPerfis = await pergunta('perfis_publico')
+  const pModo = await pergunta('modo_operacao')
+  const pDono = await pergunta('quem_aparece') // bloco "perfil do dono", desativado
+
+  await esperarErro('Perguntas', 'sem login não lê as perguntas', anon, 'SELECT id FROM public.anamnese_perguntas')
+  {
+    const { rows } = await como<{ total: number }>(A, 'SELECT count(*)::int AS total FROM public.anamnese_perguntas WHERE ativa')
+    registrar('Perguntas', 'empresário lê as perguntas', rows[0].total > 30, `${rows[0].total} perguntas`)
+  }
+  await esperarNada('Perguntas', 'empresário não edita pergunta', A, `UPDATE public.anamnese_perguntas SET texto = 'x' WHERE id = $1`, [pQuemE])
+  await esperarErro('Perguntas', 'empresário não cria pergunta', A, `INSERT INTO public.anamnese_perguntas (bloco_id, chave, ordem, texto, tipo) SELECT bloco_id, 'intrusa', 99, 'x', 'texto_curto' FROM public.anamnese_perguntas WHERE id = $1`, [pQuemE])
+  await esperarNada('Perguntas', 'empresário não edita bloco', A, `UPDATE public.anamnese_blocos SET titulo = 'x'`)
+  await esperarErro('Perguntas', 'ninguém apaga pergunta pelo painel', superadmin, 'DELETE FROM public.anamnese_perguntas WHERE id = $1', [pQuemE])
+  await esperarErro('Perguntas', 'ninguém muda a versão da pergunta na mão', superadmin, 'UPDATE public.anamnese_perguntas SET versao = 99 WHERE id = $1', [pQuemE])
+
+  // O superadmin muda o texto: a versão sobe sozinha
+  await comoGravando(superadmin, `UPDATE public.anamnese_perguntas SET texto = 'Quem é você? Conte a sua história.' WHERE id = $1`, [pQuemE])
+  {
+    const { rows } = await db.query<{ versao: number }>('SELECT versao FROM public.anamnese_perguntas WHERE id = $1', [pQuemE])
+    registrar('Perguntas', 'superadmin edita o texto e a versão sobe', rows[0].versao === 2, `versão ${rows[0].versao}`)
+  }
+  await comoGravando(superadmin, `UPDATE public.anamnese_perguntas SET ajuda = 'Só a ajuda mudou.' WHERE id = $1`, [pQuemE])
+  {
+    const { rows } = await db.query<{ versao: number }>('SELECT versao FROM public.anamnese_perguntas WHERE id = $1', [pQuemE])
+    registrar('Perguntas', 'mudar só a ajuda não sobe a versão', rows[0].versao === 2, `versão ${rows[0].versao}`)
+  }
+  // Pergunta só de um nicho (criada pelo superadmin)
+  const pOdonto = (
+    await comoGravando<{ id: string }>(
+      superadmin,
+      `INSERT INTO public.anamnese_perguntas (bloco_id, chave, ordem, texto, tipo, nicho)
+       SELECT bloco_id, 'teste_so_odonto', 99, 'Pergunta só de odonto', 'texto_curto', 'odonto-estetica'
+       FROM public.anamnese_perguntas WHERE id = $1 RETURNING id`,
+      [pQuemE],
+    )
+  ).rows[0].id
+  registrar('Perguntas', 'superadmin cria pergunta de um nicho só', Boolean(pOdonto))
+
+  // -------------------------------------------------------------------------
+  // Etapa 2: respostas
+  // -------------------------------------------------------------------------
+
+  const salvar = `SELECT public.salvar_resposta($1, $2, $3::jsonb)`
+  await comoGravando(A, salvar, [negocioA, pQuemE, JSON.stringify('Escola desde 2012.')])
+  await comoGravando(A, salvar, [negocioA, pPerfis, JSON.stringify([{ nome: 'Profissional liberal', consciencia: 'sente' }])])
+  {
+    const { rows } = await db.query<{ versao_pergunta: number; atualizado_por: string }>(
+      'SELECT versao_pergunta, atualizado_por FROM public.anamnese_respostas WHERE negocio_id = $1 AND pergunta_id = $2',
+      [negocioA, pQuemE],
+    )
+    registrar('Respostas', 'A responde no próprio negócio', rows.length === 1)
+    registrar('Respostas', 'a resposta guarda a versão da pergunta', rows[0]?.versao_pergunta === 2, `versão ${rows[0]?.versao_pergunta}`)
+    registrar('Respostas', 'a resposta guarda quem respondeu', rows[0]?.atualizado_por === (A.papel === 'authenticated' ? A.usuario : ''))
+  }
+  await esperarErro('Respostas', 'sem login não responde', anon, salvar, [negocioA, pQuemE, '"x"'])
+  await esperarErro('Respostas', 'A não responde no negócio de B', A, salvar, [negocioB, pQuemE, '"invasão"'])
+  await esperarErro('Respostas', 'A não grava resposta por INSERT direto', A, 'INSERT INTO public.anamnese_respostas (negocio_id, pergunta_id, valor) VALUES ($1, $2, $3::jsonb)', [negocioA, pModo, '"x"'])
+  await esperarErro('Respostas', 'A não altera resposta por UPDATE direto', A, `UPDATE public.anamnese_respostas SET valor = '"x"' WHERE negocio_id = $1`, [negocioA])
+  await esperarErro('Respostas', 'pergunta de campo do negócio não vai para o rascunho', A, salvar, [negocioA, pModo, '"gerenciador"'])
+  await esperarErro('Respostas', 'pergunta de bloco desativado é recusada', A, salvar, [negocioA, pDono, '"eu"'])
+  await esperarErro('Respostas', 'pergunta de outro nicho é recusada', A, salvar, [negocioA, pOdonto, '"x"'])
+  await esperarLinhas('Respostas', 'pergunta do próprio nicho é aceita', B, 1, salvar, [negocioB, pOdonto, '"ok"'])
+  await esperarNada('Respostas', 'B não lê as respostas de A', B, 'SELECT * FROM public.anamnese_respostas WHERE negocio_id = $1', [negocioA])
+  await esperarLinhas('Respostas', 'A lê as próprias respostas', A, 2, 'SELECT * FROM public.anamnese_respostas WHERE negocio_id = $1', [negocioA])
+  await esperarLinhas('Respostas', 'superadmin lê as respostas', superadmin, 2, 'SELECT * FROM public.anamnese_respostas WHERE negocio_id = $1', [negocioA])
+  {
+    const resultado = await db.transaction(async (tx) => {
+      await tx.query(`SELECT set_config('request.jwt.claims', $1, true)`, [JSON.stringify({ sub: A.papel === 'authenticated' ? A.usuario : '' })])
+      await tx.exec('SET LOCAL ROLE authenticated')
+      await tx.query(salvar, [negocioA, pQuemE, '""'])
+      const { rows } = await tx.query('SELECT 1 FROM public.anamnese_respostas WHERE negocio_id = $1 AND pergunta_id = $2', [negocioA, pQuemE])
+      await tx.rollback()
+      return rows.length
+    })
+    registrar('Respostas', 'resposta vazia apaga o rascunho', resultado === 0, `${resultado} linha(s)`)
+  }
+
+  // -------------------------------------------------------------------------
+  // Etapa 2: serviços
+  // -------------------------------------------------------------------------
+
+  const servicoA = (
+    await comoGravando<{ id: string }>(A, `INSERT INTO public.servicos (negocio_id, nome) VALUES ($1, '2x por semana') RETURNING id`, [negocioA])
+  ).rows[0].id
+  await comoGravando(B, `INSERT INTO public.servicos (negocio_id, nome, profissao, conselho) VALUES ($1, 'Clareamento', 'Dentista', 'CRO')`, [negocioB])
+  registrar('Serviços', 'A cadastra serviço no próprio negócio', Boolean(servicoA))
+  await esperarErro('Serviços', 'A não cadastra serviço no negócio de B', A, `INSERT INTO public.servicos (negocio_id, nome) VALUES ($1, 'intruso')`, [negocioB])
+  await esperarNada('Serviços', 'B não vê os serviços de A', B, 'SELECT id FROM public.servicos WHERE negocio_id = $1', [negocioA])
+  await esperarNada('Serviços', 'B não altera serviço de A', B, `UPDATE public.servicos SET nome = 'x' WHERE id = $1`, [servicoA])
+  await esperarNada('Serviços', 'B não apaga serviço de A', B, 'DELETE FROM public.servicos WHERE id = $1', [servicoA])
+  await esperarErro('Serviços', 'A não move serviço para o negócio de B', A, 'UPDATE public.servicos SET negocio_id = $1 WHERE id = $2', [negocioB, servicoA])
+  await esperarLinhas('Serviços', 'A altera o próprio serviço', A, 1, `UPDATE public.servicos SET descricao = 'Seg e qua, 18h' WHERE id = $1`, [servicoA])
+
+  // -------------------------------------------------------------------------
+  // Etapa 2: mapa com versões
+  // -------------------------------------------------------------------------
+
+  const publicar = 'SELECT public.publicar_mapa($1, $2) AS versao'
+  const v1 = (await comoGravando<{ versao: number }>(A, publicar, [negocioA, 'Primeira versão'])).rows[0].versao
+  const v2 = (await comoGravando<{ versao: number }>(A, publicar, [negocioA, null])).rows[0].versao
+  registrar('Mapa', 'A publica a versão 1 e depois a 2', v1 === 1 && v2 === 2, `versões ${v1} e ${v2}`)
+  await esperarErro('Mapa', 'A não publica o mapa de B', A, publicar, [negocioB, null])
+  await esperarErro('Mapa', 'sem login não publica', anon, publicar, [negocioA, null])
+  await esperarNada('Mapa', 'B não lê os mapas de A', B, 'SELECT id FROM public.mapas WHERE negocio_id = $1', [negocioA])
+  await esperarLinhas('Mapa', 'superadmin lê os mapas de A', superadmin, 2, 'SELECT id FROM public.mapas WHERE negocio_id = $1', [negocioA])
+  await esperarErro('Mapa', 'A não altera uma versão publicada', A, `UPDATE public.mapas SET conteudo = '{}' WHERE negocio_id = $1`, [negocioA])
+  await esperarErro('Mapa', 'A não apaga uma versão publicada', A, 'DELETE FROM public.mapas WHERE negocio_id = $1', [negocioA])
+  await esperarErro('Mapa', 'A não cria versão por INSERT direto', A, `INSERT INTO public.mapas (negocio_id, versao, conteudo) VALUES ($1, 9, '{}')`, [negocioA])
+  {
+    const { rows } = await db.query<{ conteudo: { negocio: { nome: string }; blocos: { chave: string; perguntas: { chave: string; valor: unknown }[] }[]; servicos: { nome: string }[] } }>(
+      'SELECT conteudo FROM public.mapas WHERE negocio_id = $1 AND versao = 1',
+      [negocioA],
+    )
+    const conteudo = rows[0].conteudo
+    const perguntas = conteudo.blocos.flatMap((b) => b.perguntas)
+    const valor = (chave: string) => perguntas.find((p) => p.chave === chave)?.valor
+    registrar('Mapa', 'o mapa traz a resposta do rascunho', valor('quem_e_voce') === 'Escola desde 2012.')
+    registrar('Mapa', 'o mapa traz o modo de operação do cadastro do negócio', valor('modo_operacao') === 'organico_turbinar', String(valor('modo_operacao')))
+    registrar('Mapa', 'o mapa traz os serviços', conteudo.servicos.length === 1 && conteudo.servicos[0].nome === '2x por semana', `${conteudo.servicos.length} serviço(s)`)
+    registrar('Mapa', 'pergunta sem resposta entra como lacuna (nula)', perguntas.some((p) => p.chave === 'dores' && p.valor === null))
+    registrar('Mapa', 'bloco desativado fica fora', !conteudo.blocos.some((b) => b.chave === 'perfil_dono'))
+    registrar('Mapa', 'pergunta de outro nicho fica fora', !perguntas.some((p) => p.chave === 'teste_so_odonto'))
+  }
+
+  // -------------------------------------------------------------------------
   // Relatório
   // -------------------------------------------------------------------------
 
