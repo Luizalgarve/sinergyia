@@ -1,0 +1,97 @@
+# Ferramenta de Criativos: próximos passos
+
+## Onde paramos em 06/12/2026
+
+A especificação está escrita e a base de conhecimento tem o método e o nicho de idiomas prontos. A primeira grade manual da Awake foi gerada e avaliada: os fura-filas reprovaram no "teste da bolha", que virou regra (M-C1-03a), e o novo fura-fila C (nomes) está pronto para avaliação. **Decidido: começar a ferramenta agora (etapa 1)**, enquanto você pesquisa referências de outros nichos. O nicho de odontologia e estética fica para antes da etapa 3.
+
+### Arquivos desta pasta
+
+| Arquivo | O que tem |
+|---|---|
+| `ESPECIFICACAO_MVP.md` | Especificação completa do MVP: modos de operação, módulos e telas, conformidade, guia Turbinar, arquitetura, modelo de dados, etapas e questões em aberto |
+| `base-conhecimento/README.md` | Como a base é organizada (método → nicho → mapa) e convenção dos códigos de regra |
+| `base-conhecimento/metodo.md` | Regras gerais: diagnóstico, grade C1–C3, formatos, diversidade, oferta, marca, canais, provas, métricas, Turbinar, conformidade |
+| `base-conhecimento/nichos/escola-idiomas.md` | Nicho de idiomas: perfis, objeções, ângulos saturados, formatos gastos, oportunidades, cuidados |
+| `base-conhecimento/mapas/awake.md` | Mapa de teste da Awake English, com os itens [PENDENTE] |
+| `testes/grade-01-awake.md` | Primeira grade manual da Awake (06/12/2026): 3 fura-filas + 4 posts C2/C3, calendário e guia Turbinar, para avaliação |
+| `referencias/` | Referências de anúncios de qualquer nicho: `README.md` (como guardar e onde procurar), `_modelo.md` (ficha) e `arquivos/` (gravações de tela e prints) |
+| `testes/grade-01B-awake.md` | Novos fura-filas depois do teste da bolha: C (nomes) com roteiro completo e fontes conferidas; D (mitos de palavras) e E (currículo) a desenvolver |
+
+### Decisões já tomadas
+
+- A ferramenta é a terceira peça do ecossistema (7converte = CRM, Jul-ia = cobranças), mas **é vendida separada também**, por assinatura. O preço será definido depois da validação, a partir do custo de IA registrado por geração.
+- **Duas entradas:** colar o link de referência **+ anexar gravação de tela ou print** (a ferramenta não baixa nada das plataformas), ou fazer a anamnese sem link.
+- **Público do MVP:** o empresário de serviço local. O gestor de tráfego fica para a fase 2. A estrutura de dados (conta → negócios) já suporta os dois.
+- **Foco do MVP:** modo **Orgânico + Turbinar** (o empresário impulsiona pelo botão do Instagram), além do modo só orgânico e do modo Gerenciador (grade de 9).
+- **Nichos do MVP:** escola de idiomas (Awake) e odontologia/estética (clínica piloto, a confirmar).
+- **Um nicho por vez (06/12/2026):** validar primeiro com a Awake (grade manual → ajuste da base) e só depois escrever o nicho da clínica. Motivos: você controla o teste e o resultado da Awake, cada erro fica fácil de localizar, e a clínica traz a camada extra de conformidade. Regra para não "viciar" a ferramenta: **nada específico da Awake entra no `metodo.md` nem no código**; o que é específico fica no nicho ou no mapa.
+- **Clínica com três profissões (06/12/2026):** dentista, biomédico e esteticista no **mesmo negócio**, vendendo serviços e pacotes. Consequências já registradas na especificação (seções 6 e 9): conformidade **por serviço**, conforme quem o executa; pacote ou criativo institucional segue **a regra mais restritiva**; nenhum criativo atribui um procedimento a quem não tem habilitação para ele; nova tabela `servicos`.
+- **Ferramenta primeiro, criativos em paralelo (06/12/2026):** a construção começa já (etapas 1 e 2 não dependem da qualidade dos criativos), enquanto você pesquisa anúncios que viralizam **em qualquer nicho**. Desse material sai a **ideia central**, que é adaptada ao negócio (regras M-REF no `metodo.md`). O gerador (etapa 3) já nasce aceitando **referências em texto** (link + ficha); a análise automática do vídeo fica para a etapa 5.
+- **Stack igual à do 7converte:** React + Vite + TypeScript + Tailwind (painel), Node + Express no Render (API e vídeo), Supabase (banco com RLS, login, arquivos). **Projeto Supabase separado do CRM.**
+- **IA:** app web com IA embutida no MVP. Conector MCP (o cliente usa a própria IA) na fase 2. Modelos e serviço de transcrição serão escolhidos na etapa 3, conferindo preços atuais.
+- **Subdomínio:** dá para usar um subdomínio do 7converte sem afetar o CRM nem o pedido de Tech Provider, desde que os sistemas sejam separados. A questão é de marca; o nome e o domínio ainda não foram definidos.
+- A base usa a nomenclatura do curso Andromeda (C1/C2/C3) e do Método Áureo. Material de origem: `C:\Users\getit\MeusProjetos\MKT Awake\Adromeda`.
+
+---
+
+## Pendências do usuário
+
+### A. Mapa da Awake (bloqueia a primeira grade)
+
+Respostas vão para `base-conhecimento/mapas/awake.md`. **Obrigatórias** = sem elas a grade sai fraca ou arriscada.
+
+Atualizado em 06/12/2026 com `Awake/Preços2026.txt` e o site. O mapa (versão 2.1) traz propostas marcadas **[VALIDAR]**.
+
+**Respondido:** preços 2026 (adultos, kids, VIP), horários 2027 (intensivo 07h e 18h, 2x às 18h e sábado), Instagram, VIP (presencial ou online), turmas de 10 a 11 vagas (número só no fechamento), aula experimental fora dos criativos (carta na manga no WhatsApp), preço sem "de/por" (vale só o valor com desconto).
+
+**Ainda falta (obrigatório)**
+
+1. ~~Isenção da inscrição~~ Não há isenção nem desconto. Turma nova prevista para a 2ª semana de fevereiro de 2027. **Falta:** fechar a data (Carnaval cai em 08–09/02: 11/02 ou 15/02?).
+2. ~~Horário das 07h~~ Respondido: continua em 2027.
+3. ~~Autorização de imagem~~ Respondido: o contrato tem a cláusula. Ex-alunos: conferir um a um.
+4. **2 ou 3 casos reais:** tempo de curso, frequência e o que fazem hoje em inglês. Os depoimentos do site (RM, CF, BN) podem ser a base. Duração estimada por livro já calculada no mapa, com premissas confirmadas. Bloco "Perfil do dono" fica para depois (decisão de 06/12/2026).
+
+**Validar propostas do mapa**
+
+5. As duas frases-síntese (quem trava / iniciante) e a narrativa.
+6. "Desde 2012" no lugar de "14 anos".
+7. Kids fora da grade até haver horário para 2027.
+8. ~~Não usar "de/por"~~ Decidido: vale só o valor com desconto.
+
+**Ainda falta (complementar)**
+
+9. Turma em grupo online existe, ou o online é só o VIP?
+10. Cores e fontes da marca; 2 ou 3 detalhes da aula que encantam.
+11. Qual Instagram impulsiona os anúncios; verba mensal.
+12. Outro perfil que a escola não quer atender.
+
+### B. Clínica piloto (para o nicho de odonto e estética, depois da Awake)
+
+13. ~~Quais profissionais atuam~~ Respondido: dentista, biomédico e esteticista no mesmo negócio.
+14. **Lista de serviços e pacotes**, com quem executa cada um (ex.: "harmonização: dentista ou biomédico?"). Isso define qual regra vale para cada criativo.
+15. Confirmar a clínica como piloto.
+
+### C. Projeto
+
+16. **Nome do produto e domínio** (pode ser provisório).
+17. **Criar um projeto novo no Supabase** para a ferramenta (e um de teste), quando formos começar a etapa 1.
+
+---
+
+## Próximos passos (em ordem)
+
+Reorganizado em 06/12/2026: a ferramenta começa agora, em paralelo com a sua pesquisa de referências.
+
+**Trilha da ferramenta (Claude)**
+
+1. **Etapa 1 (núcleo):** criar o projeto (mesma estrutura de pastas do 7converte: `web/` e `server/`), Supabase, login, conta → negócio, RLS e teste de isolamento. Depende dos itens 16 e 17 das pendências e do caminho do projeto 7converte.
+2. **Etapa 2:** anamnese por blocos (perguntas editáveis, cadastro de serviços) e mapa com versões. Testar com a Awake.
+3. **Fechar a etapa 0 antes da etapa 3:** levantar nas **fontes oficiais** as regras de publicidade do CFO, do CFBM e da profissão de esteticista (mais CONAR e CDC), além dos limites de atuação de cada profissão, e escrever `base-conhecimento/nichos/odonto-estetica.md`, citando a fonte e a data de cada regra.
+4. **Etapa 3:** gerador com **referências em texto** (link + ficha), validação, conformidade por serviço e registro de custo. Primeira grade real da Awake.
+5. **Etapas 4 a 6:** biblioteca e resultados; análise automática de vídeo das referências; piloto da clínica.
+
+**Trilha de pesquisa e criativos (você)**
+
+- Juntar referências **de qualquer nicho** em `referencias/` (modelo em `referencias/_modelo.md`). Elas viram os dados de teste do gerador na etapa 3.
+- Avaliar o fura-fila C (`testes/grade-01B-awake.md`); depois desenvolvemos o D (mitos de palavras) e o E (currículo).
+- Pendências do mapa da Awake que ainda faltam (seção A acima), sem pressa: entram na anamnese da etapa 2.

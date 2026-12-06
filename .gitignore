@@ -1,0 +1,24 @@
+# Dependências e build
+node_modules/
+dist/
+build/
+.vite/
+
+# Variáveis de ambiente e chaves (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# Gravações de tela e prints das referências (pesados e com conteúdo de terceiros)
+referencias/arquivos/*
+!referencias/arquivos/.gitkeep
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+*.log
+.claude/settings.local.json
