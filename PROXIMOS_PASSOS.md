@@ -64,7 +64,8 @@ Atualizado em 06/12/2026 com `Awake/Preços2026.txt` e o site. O mapa (versão 2
 
 9. Turma em grupo online existe, ou o online é só o VIP?
 10. Cores e fontes da marca; 2 ou 3 detalhes da aula que encantam.
-11. Qual Instagram impulsiona os anúncios; verba mensal.
+11. ~~Qual Instagram impulsiona os anúncios; verba mensal~~ Respondido em 06/12/2026: @awakeyourenglishnow; cerca de R$ 1.000 por mês (ciclo de 14 dias, 12 a 13 turbinadas por mês).
+11a. **Nivelamento** (06/12/2026): as turmas são de iniciantes; só nivela quem já estudou além do ensino regular. "Grupos montados pelo nivelamento" saiu do mapa. Validar as propostas no lugar: chamada por perfil (diagnóstico de 60 segundos ou WhatsApp para iniciantes; nivelamento para quem já estudou) e o diferencial "turma de iniciantes: todo mundo começando junto". Decidir também se parte da verba vai para o Gerenciador.
 12. Outro perfil que a escola não quer atender.
 
 ### B. Clínica piloto (para o nicho de odonto e estética, depois da Awake)

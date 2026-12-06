@@ -140,7 +140,7 @@ Marcações: `[CASO REAL: ...]`, `[NÚMERO REAL: ...]`, `[CONFIRMAR: ...]` = dad
 | 5 | Tela do nivelamento online no celular | "Em que livro você entraria? Faça o nivelamento: resultado na hora." |
 
 **Legenda**
-> Uma aula de verdade, sem ensaio. Grupos montados pelo nivelamento [VALIDAR], com gente do seu nível.
+> Uma aula de verdade, sem ensaio. ~~Grupos montados pelo nivelamento, com gente do seu nível.~~ [NÃO VALE: as turmas são de iniciantes]
 > Horários 2027: 07h (seg a qui), 18h (2x ou 4x por semana) e sábado às 08h. Presencial, em Lençóis Paulista.
 > 👉 Nivelamento online gratuito: [LINK DO NIVELAMENTO]
 
@@ -276,7 +276,7 @@ Por que essa ordem: o fura-fila 3 cai no fim de ano, quando a pessoa pensa no "e
 3. **Post 5:** o caso real (gravação com as perguntas acima).
 4. **Post 6:** se os preços de 2026 valem para 2027; cores da marca.
 5. **Post 7:** modalidade e horário da turma nova.
-6. "Grupos montados pelo nivelamento": é assim de fato?
+6. ~~"Grupos montados pelo nivelamento": é assim de fato?~~ **Não** (06/12/2026): as turmas são de iniciantes; só nivela quem já estudou além do ensino regular. A frase sai dos criativos.
 7. Link do nivelamento e data do recesso.
 
 ## Como avaliar esta grade

@@ -107,7 +107,7 @@ async function main() {
   const cansadas = promessasCansadas(mapa)
   registrar('Mapa', 'lê as promessas cansadas entre aspas', cansadas.includes('fale desde a primeira aula') && cansadas.length >= 6, `${cansadas.length} frases`)
 
-  const textoVerba = mapa.blocos.flatMap((bl) => bl.perguntas).find((p) => p.chave === 'verba')?.texto ?? 'pergunta da verba não encontrada'
+  const textoLacuna = mapa.blocos.flatMap((bl) => bl.perguntas).find((p) => p.chave === 'casos')?.texto ?? 'pergunta de casos não encontrada'
   const tipos: [TipoGeracao, ModoOperacao][] = [
     ['ciclo', 'organico_turbinar'],
     ['ciclo', 'gerenciador'],
@@ -138,7 +138,7 @@ async function main() {
     const estimativa = Math.round(tudo.length / 3.5)
     registrar('Prompt', `${nome}: o cache cobre instruções, método e nicho`, prompt.system.length === 3 && prompt.system[2].cache_control?.type === 'ephemeral' && !prompt.system[0].text.includes('Awake'))
     registrar('Prompt', `${nome}: traz o que fica fora dos anúncios e as restrições`, prompt.usuario.includes('Aula experimental') && prompt.usuario.includes('menos de 6 anos'))
-    registrar('Prompt', `${nome}: traz as lacunas do mapa (ex.: a verba)`, prompt.usuario.includes('Perguntas ainda sem resposta') && prompt.usuario.includes(`- ${textoVerba}`))
+    registrar('Prompt', `${nome}: traz as lacunas do mapa (ex.: casos reais)`, prompt.usuario.includes('Perguntas ainda sem resposta') && prompt.usuario.includes(`- ${textoLacuna}`))
     registrar('Prompt', `${nome}: pede ${composicao.quantidade} criativo(s)`, prompt.usuario.includes(composicao.descricao), `~${estimativa.toLocaleString('pt-BR')} tokens no total`)
     if (tipo === 'fura_filas') registrar('Prompt', `${nome}: traz a referência como dado do cliente`, prompt.usuario.includes('<referencia numero="1">'))
     if (modo === 'gerenciador') registrar('Prompt', `${nome}: traz o histórico de ângulos`, prompt.usuario.includes('esquece nomes'))

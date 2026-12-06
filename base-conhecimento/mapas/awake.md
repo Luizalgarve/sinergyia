@@ -1,6 +1,6 @@
 # Mapa do negócio: Awake English (teste)
 
-Versão 2.1, de 06/12/2026. Atualizada com as respostas do dono (horário das 07h, vagas, aula experimental, preço sem "de/por"), com a tabela de preços 2026 (`Awake/Preços2026.txt`), os horários de 2027 e o site awakeenglish.com.br (lido em 06/12/2026). No produto, este conteúdo virá da anamnese e ficará no banco.
+Versão 2.2, de 06/12/2026 (respostas do dono sobre turmas, verba e Instagram). Versão 2.1, de 06/12/2026. Atualizada com as respostas do dono (horário das 07h, vagas, aula experimental, preço sem "de/por"), com a tabela de preços 2026 (`Awake/Preços2026.txt`), os horários de 2027 e o site awakeenglish.com.br (lido em 06/12/2026). No produto, este conteúdo virá da anamnese e ficará no banco.
 
 Marcações:
 - **[PENDENTE]**: falta informação do dono.
@@ -13,7 +13,7 @@ Marcações:
 1. **Quem é você?** Escola de inglês em Lençóis Paulista/SP, **desde 2012**, no mesmo endereço e com o mesmo dono (Luiz A.). Teve os nomes Beyond (2012–2018), Get it Academy (até 2021) e Awake. Usava o método Callan; hoje tem **método próprio, o Método de Ativação AWAKE** (Activation, Word Association, Automatic Thinking, Knowledge Embedding, Expression), com material próprio do A1 ao C2.
    - [VALIDAR] Usar **"desde 2012"** nos criativos, e não "14 anos" (o site diz "12+ anos"). Não fica desatualizado na virada para 2027 e não conflita com o site.
 2. **O que resolve (15 segundos)?** [VALIDAR] Duas versões, uma para cada público principal:
-   - **Quem já estudou e trava:** "Você estudou inglês por anos e ainda trava na hora de falar? Na Awake você treina o que faltou: puxar a frase na hora, com gente do seu nível, 2 vezes por semana." (⚠ "parar de traduzir" e "turmas pequenas" estão na lista de saturados do nicho: usar só no corpo, nunca como gancho.)
+   - **Quem já estudou e trava:** "Você estudou inglês por anos e ainda trava na hora de falar? Na Awake você treina o que faltou: puxar a frase na hora, 2 vezes por semana." (⚠ "parar de traduzir" e "turmas pequenas" estão na lista de saturados do nicho: usar só no corpo, nunca como gancho.)
    - **Iniciante:** "Na Awake você usa o inglês desde as primeiras etapas, no tempo que cabe na sua semana, e acompanha a sua evolução a cada avaliação."
 3. **Para quem é / não é?** É para adultos profissionais (foco), jovens, iniciantes e quem já estudou e trava. Crianças a partir de 6 anos, **mas sem turma kids aberta para 2027 por enquanto** (ver restrições). **Não é** para crianças com menos de 6 anos nem para quem trabalha em turnos incompatíveis com os horários. [PENDENTE: há mais algum perfil que você não quer?]
 4. **Por que você?**
@@ -108,12 +108,16 @@ Comparação com a estimativa da escola (40 a 48 meses no 2x, 24 a 26 no intensi
 
 ### Alavanca da oferta (M-OFR-01)
 
-1. **Tornar especial (chamada principal):** nivelamento online gratuito, com resultado na hora. Quem faz recebe a indicação da turma certa e o plano de evolução.
+1. **Tornar especial (chamada principal), por perfil** [VALIDAR]:
+   - **Iniciante (a maioria):** não precisa de nivelamento (confirmado em 06/12/2026). Chamada: o **diagnóstico de 60 segundos** do site ou conversa direta no WhatsApp.
+   - **Quem já estudou além do ensino regular:** **nivelamento online gratuito**, com resultado na hora, que indica a turma certa e o plano de evolução.
 2. **Dinheiro (sem desconto):** não há isenção nem desconto na inscrição (decidido em 06/12/2026). O argumento de dinheiro é de **valor**: material próprio incluso nas turmas de adultos, inscrição única de R$ 50, e o intensivo com custo por aula menor.
-3. **Escassez real (só no fechamento):** cada turma tem **10 a 11 vagas**. O número só aparece nos criativos **quando as vagas estiverem acabando**, com a contagem verdadeira. Fora disso, não falar de vagas. "Turmas pequenas" e "vagas limitadas" estão na lista de saturados do nicho (N-IDI-SAT); o diferencial a usar é **"grupos montados pelo nivelamento"** (todos do mesmo nível). [VALIDAR: as turmas são montadas assim de fato?]
+3. **Escassez real (só no fechamento):** cada turma tem **10 a 11 vagas**. O número só aparece nos criativos **quando as vagas estiverem acabando**, com a contagem verdadeira. Fora disso, não falar de vagas. "Turmas pequenas" e "vagas limitadas" estão na lista de saturados do nicho (N-IDI-SAT).
+   - ✘ **"Grupos montados pelo nivelamento" não vale** (06/12/2026): as turmas são de iniciantes, e só nivela quem já estudou inglês além do ensino regular.
+   - Diferencial proposto no lugar [VALIDAR]: **"turma de iniciantes: todo mundo começando junto"** (ninguém na frente, sem vergonha de errar). Fala direto com o medo de quem nunca estudou.
 4. **Aula experimental: fora dos criativos.** Existe, mas depende da agenda da coordenação e é usada como carta na manga no WhatsApp (último recurso, casos estratégicos). Nenhum criativo oferece aula experimental.
 
-**Para a primeira grade:** nivelamento gratuito (1) em todos os níveis, argumento de valor (2) no C3, e "grupos montados pelo nivelamento". ⚠ Oferta sem urgência de prazo: o C3 depende da escassez real (3) e do calendário de início das turmas de 2027. **Urgência real:** turma nova com início previsto para a **2ª semana de fevereiro de 2027** (meta do dono em 06/12/2026; data exata a fechar). ⚠ O Carnaval de 2027 cai em 08 e 09/02 (segunda e terça), com quarta-feira de cinzas em 10/02. Se o início for nessa semana, a primeira aula seria 11/02 (quinta). Decisão do dono (06/12/2026): início em **11/02 se a turma fechar até lá; senão, 15/02**. Nos criativos, falar em "início em fevereiro" até a data estar confirmada.
+**Para a primeira grade:** chamada por perfil (1), argumento de valor (2) no C3 e "turma de iniciantes: todo mundo começando junto" [VALIDAR]. ⚠ Oferta sem urgência de prazo: o C3 depende da escassez real (3) e do calendário de início das turmas de 2027. **Urgência real:** turma nova com início previsto para a **2ª semana de fevereiro de 2027** (meta do dono em 06/12/2026; data exata a fechar). ⚠ O Carnaval de 2027 cai em 08 e 09/02 (segunda e terça), com quarta-feira de cinzas em 10/02. Se o início for nessa semana, a primeira aula seria 11/02 (quinta). Decisão do dono (06/12/2026): início em **11/02 se a turma fechar até lá; senão, 15/02**. Nos criativos, falar em "início em fevereiro" até a data estar confirmada.
 
 ---
 
@@ -122,8 +126,8 @@ Comparação com a estimativa da escola (40 a 48 meses no 2x, 24 a 26 no intensi
 - **Local:** poucos concorrentes. O principal tem unidade na cidade (rede regional com 4 unidades e online). Promessas dele: "fala desde a primeira aula", "avançado em cerca de 2 anos", "como aprendeu português", 100% em inglês, turmas de até 9 alunos, sem fidelidade, autoridade do fundador. Turmas infantis **a partir de 8 anos**. Depoimentos **só escritos**.
 - **Online:** muitos concorrentes e guerra de preço; sofisticação alta.
 - **Sofisticação:** local média; online estágio 4–5.
-- **Espaço da Awake:** prova em vídeo, evolução medida (FluencyScore), método próprio com nome, nivelamento imediato, dono presente. (Crianças de 6 e 7 anos voltam a ser diferencial quando houver turma kids.)
-- **Tamanho de turma:** o concorrente anuncia "até 9 alunos" e a Awake tem 10 a 11. Não competir nesse ponto: falar em "grupos montados pelo nivelamento, com gente do seu nível", sem número (exceto no fechamento de vagas).
+- **Espaço da Awake:** prova em vídeo, evolução medida (FluencyScore), método próprio com nome, turma de iniciantes começando junto [VALIDAR], nivelamento imediato para quem já estudou, dono presente. (Crianças de 6 e 7 anos voltam a ser diferencial quando houver turma kids.)
+- **Tamanho de turma:** o concorrente anuncia "até 9 alunos" e a Awake tem 10 a 11. Não competir nesse ponto: falar do que a turma é (iniciantes começando juntos [VALIDAR]), sem número (exceto no fechamento de vagas).
 - **Ponto sensível:** o concorrente vende "sem fidelidade" e a Awake vende pacote de 12 meses. [VALIDAR] Não atacar o tema no anúncio; tratar no WhatsApp com o argumento da progressão estruturada.
 
 ---
@@ -147,14 +151,17 @@ Comparação com a estimativa da escola (40 a 48 meses no 2x, 24 a 26 no intensi
 ## 8. Operação
 
 - **Modo:** Orgânico + Turbinar (e anúncios no Gerenciador, já usados hoje).
-- **Instagram:** @awakeyourenglishnow (principal) e @awakeingles. [VALIDAR: qual deles impulsiona os anúncios?] YouTube: awakeyourenglish3591.
+- **Instagram:** **@awakeyourenglishnow** (principal; é o que impulsiona os anúncios, confirmado em 06/12/2026) e @awakeingles. YouTube: awakeyourenglish3591.
 - **Site:** awakeenglish.com.br (diagnóstico de 60 segundos, nivelamento, WhatsApp, formulário).
 - **Canal de conversão:** WhatsApp (99% dos atendimentos). Leads chegam do orgânico, do tráfego pago, de visitas e de poucas indicações.
 - **Conversão atual:** 5 a 10% no WhatsApp. Perdas frequentes por horário, turno e idade, e às vezes por preço.
-- **Chamada para ação recomendada:** nivelamento online (resultado imediato + mensagem pronta para o WhatsApp).
+- **Chamada para ação recomendada:** por perfil (seção 5, alavanca 1): diagnóstico de 60 segundos ou WhatsApp para iniciantes; nivelamento online para quem já estudou.
 - **Segmentação atual:** Lençóis Paulista, raio de 1 a 2 km. ⚠ Revisar (M-TURB-05): cidade pequena, risco de público pequeno demais.
 - **CRM:** 7converte (follow-up).
-- [PENDENTE: verba mensal para impulsionar.]
+- **Verba para impulsionar: cerca de R$ 1.000 por mês** (06/12/2026). Consequências:
+  - renovação do ciclo a cada **14 dias** (verba abaixo de R$ 5 mil por mês; M-GRADE-04);
+  - no guia Turbinar (R$ 15 a R$ 17 por dia, 5 dias), cada fura-fila turbinado custa cerca de R$ 75 a R$ 85: a verba cobre **12 a 13 turbinadas por mês**, ou seja, de 6 a 7 por ciclo de 14 dias, somando os reforços dos fura-filas "ótimos";
+  - se parte da verba for para o Gerenciador de Anúncios, sobra menos para turbinar: decidir a divisão antes do primeiro ciclo [VALIDAR].
 
 ---
 

@@ -1,5 +1,5 @@
 {
-  "_sobre": "Anamnese de teste da Awake English, transcrita de base-conhecimento/mapas/awake.md (v2.1, 06/12/2026). Usada por: npm run importar-awake (Supabase local) e npm run testar-rls (confere se as chaves e os tipos batem com as perguntas). Itens ainda pendentes ficam sem resposta, para aparecerem como lacunas no mapa.",
+  "_sobre": "Anamnese de teste da Awake English, transcrita de base-conhecimento/mapas/awake.md (v2.2, 06/12/2026). Usada por: npm run importar-awake (Supabase local) e npm run testar-rls (confere se as chaves e os tipos batem com as perguntas). Itens ainda pendentes ficam sem resposta, para aparecerem como lacunas no mapa.",
   "negocio": {
     "nome": "Awake English",
     "nicho": "escola-idiomas",
@@ -26,7 +26,7 @@
   ],
   "respostas": {
     "quem_e_voce": "Escola de inglês em Lençóis Paulista/SP desde 2012, no mesmo endereço e com o mesmo dono (Luiz A.). Teve os nomes Beyond (2012–2018), Get it Academy (até 2021) e Awake. Usava o método Callan; hoje tem método próprio, o Método de Ativação AWAKE (Activation, Word Association, Automatic Thinking, Knowledge Embedding, Expression), com material próprio do A1 ao C2. Nos criativos, usar \"desde 2012\".",
-    "o_que_resolve": "Na Awake você usa o inglês desde as primeiras etapas, no tempo que cabe na sua semana, e acompanha a sua evolução a cada avaliação. (Para quem já estudou e trava: \"Você estudou inglês por anos e ainda trava na hora de falar? Na Awake você treina o que faltou: puxar a frase na hora, com gente do seu nível, 2 vezes por semana.\")",
+    "o_que_resolve": "Na Awake você usa o inglês desde as primeiras etapas, no tempo que cabe na sua semana, e acompanha a sua evolução a cada avaliação. (Para quem já estudou e trava: \"Você estudou inglês por anos e ainda trava na hora de falar? Na Awake você treina o que faltou: puxar a frase na hora, 2 vezes por semana.\")",
     "para_quem_e": "Adultos profissionais (foco), jovens, iniciantes (a maioria dos alunos) e quem já estudou inglês por anos e trava na hora de falar. Crianças a partir de 6 anos, mas sem turma kids aberta para 2027 por enquanto.",
     "para_quem_nao_e": "Crianças com menos de 6 anos. Quem trabalha em turnos incompatíveis com os horários (07h, 18h ou sábado de manhã).",
     "por_que_voce": "Desde 2012, no mesmo endereço, com o dono presente. Método e material próprios (A1 a C2). FluencyScore: avaliação em 6 eixos (Fluency, Vocabulary, Pronunciation, Grammar, Confidence, Speed), com evolução visível para o aluno. Nivelamento online com resultado imediato e diagnóstico gratuito de 60 segundos no site. Vídeos de alunos falando inglês nas atividades (o concorrente principal tem só depoimento escrito).",
@@ -95,23 +95,60 @@
     "precos": "Turmas de adultos (12 meses, material incluso, boleto ou cartão): 2x por semana, 12x R$ 240; intensivo 4x por semana, 12x R$ 380; inscrição única de R$ 50. VIP: 1x por semana 12x R$ 454,90; 2x 12x R$ 676,90; 3x 12x R$ 796,90; inscrição R$ 50. Kids/Teens: 12x R$ 193, inscrição R$ 50, livro A1 6x R$ 55 ou R$ 330 à vista. Valores de 2026, usados nos testes. Nos anúncios, nunca usar \"de/por\".",
     "alavanca_dinheiro": "Sem desconto nem isenção. Argumento de valor: material próprio incluso, inscrição única de R$ 50, intensivo com custo por aula menor (≈ R$ 24 contra ≈ R$ 30 no 2x).",
     "alavanca_escassez": "Turmas de 10 a 11 vagas; o número só aparece quando as vagas estiverem acabando, com a contagem verdadeira. Turma nova com início em fevereiro de 2027: 11/02 se fechar até lá, senão 15/02.",
-    "alavanca_especial": "Nivelamento online gratuito, com resultado na hora, que indica a turma certa e o plano de evolução.",
+    "alavanca_especial": "Iniciantes (a maioria) não precisam de nivelamento: chamada para o diagnóstico de 60 segundos do site ou conversa no WhatsApp. Quem já estudou inglês além do ensino regular: nivelamento online gratuito, com resultado na hora, que indica a turma certa e o plano de evolução. Diferencial: turma de iniciantes, todo mundo começando junto.",
     "fora_dos_anuncios": "Aula experimental: existe, mas depende da agenda da coordenação; é usada só no WhatsApp, como último recurso. Nenhum criativo oferece aula experimental.",
     "concorrentes_locais": "Poucos. O principal é uma rede regional (4 unidades e online) com unidade na cidade. Promete: \"fala desde a primeira aula\", \"avançado em cerca de 2 anos\", \"como aprendeu português\", 100% em inglês, turmas de até 9 alunos, sem fidelidade, autoridade do fundador. Turmas infantis a partir de 8 anos. Depoimentos só escritos.",
     "concorrentes_online": "Muitos, com guerra de preço e promessas muito repetidas.",
     "promessas_cansadas": "\"Fluente em X meses\", \"fale desde a primeira aula\", \"aprenda como aprendeu português\", \"sem decoreba\", \"turmas pequenas\", \"vagas limitadas\", \"você entende mas trava\", \"quanto tempo leva para aprender inglês\".",
-    "seu_espaco": "Prova em vídeo de alunos falando, evolução medida (FluencyScore), método próprio com nome, nivelamento imediato, dono presente. Crianças de 6 e 7 anos (o concorrente começa aos 8), quando houver turma kids.",
+    "seu_espaco": "Prova em vídeo de alunos falando, evolução medida (FluencyScore), método próprio com nome, turma de iniciantes começando junto, nivelamento imediato para quem já estudou, dono presente. Crianças de 6 e 7 anos (o concorrente começa aos 8), quando houver turma kids.",
     "provas": [
-      { "descricao": "Fotos de alunos e atividades (Instagram)", "tipo": "social", "real": true, "autorizada": true, "observacao": "Alunos com contrato (cláusula de imagem). Ex-alunos: conferir um a um." },
-      { "descricao": "Vídeos de alunos falando inglês nas atividades (Instagram)", "tipo": "mecanismo", "real": true, "autorizada": true, "observacao": "Alunos com contrato. Ex-alunos: conferir um a um." },
-      { "descricao": "Depoimentos do site: RM (engenheiro de processos), CF (analista de TI sênior), BN (coordenador agronômico)", "tipo": "social", "real": true, "autorizada": true, "observacao": "Falta tempo de curso e frequência de cada um." },
-      { "descricao": "FluencyScore: evolução em 6 eixos", "tipo": "mecanismo", "real": true, "autorizada": true, "observacao": "Mostrar com dados borrados." },
-      { "descricao": "Desde 2012, mesmo endereço, mesmo dono", "tipo": "autoridade", "real": true, "autorizada": true, "observacao": "" },
-      { "descricao": "Método e material próprios (A1 a C2)", "tipo": "mecanismo", "real": true, "autorizada": true, "observacao": "" }
+      {
+        "descricao": "Fotos de alunos e atividades (Instagram)",
+        "tipo": "social",
+        "real": true,
+        "autorizada": true,
+        "observacao": "Alunos com contrato (cláusula de imagem). Ex-alunos: conferir um a um."
+      },
+      {
+        "descricao": "Vídeos de alunos falando inglês nas atividades (Instagram)",
+        "tipo": "mecanismo",
+        "real": true,
+        "autorizada": true,
+        "observacao": "Alunos com contrato. Ex-alunos: conferir um a um."
+      },
+      {
+        "descricao": "Depoimentos do site: RM (engenheiro de processos), CF (analista de TI sênior), BN (coordenador agronômico)",
+        "tipo": "social",
+        "real": true,
+        "autorizada": true,
+        "observacao": "Falta tempo de curso e frequência de cada um."
+      },
+      {
+        "descricao": "FluencyScore: evolução em 6 eixos",
+        "tipo": "mecanismo",
+        "real": true,
+        "autorizada": true,
+        "observacao": "Mostrar com dados borrados."
+      },
+      {
+        "descricao": "Desde 2012, mesmo endereço, mesmo dono",
+        "tipo": "autoridade",
+        "real": true,
+        "autorizada": true,
+        "observacao": ""
+      },
+      {
+        "descricao": "Método e material próprios (A1 a C2)",
+        "tipo": "mecanismo",
+        "real": true,
+        "autorizada": true,
+        "observacao": ""
+      }
     ],
-    "instagram": "@awakeyourenglishnow",
+    "instagram": "@awakeyourenglishnow (é o que impulsiona os anúncios)",
     "canal_conversao": "whatsapp",
     "conversao_atual": "5 a 10% no WhatsApp. Perdas frequentes por horário, turno e idade, e às vezes por preço. Leads chegam do orgânico, do tráfego pago, de visitas e de poucas indicações.",
-    "crm": "7converte"
+    "crm": "7converte",
+    "verba": "Cerca de R$ 1.000 por mês para impulsionar."
   }
 }
