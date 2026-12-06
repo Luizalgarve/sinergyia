@@ -4,10 +4,15 @@ dist/
 build/
 .vite/
 
-# Variáveis de ambiente e chaves (nunca versionar)
-.env
-.env.*
+# Variáveis de ambiente e chaves (nunca versionar): só os modelos .env.example
+.env*
+*.env
+env.txt
 !.env.example
+*.pem
+*.key
+*.tsbuildinfo
+coverage/
 
 # Supabase local
 supabase/.branches/
@@ -21,4 +26,4 @@ referencias/arquivos/*
 .DS_Store
 Thumbs.db
 *.log
-.claude/settings.local.json
+.claude/

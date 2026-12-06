@@ -1,0 +1,230 @@
+// Teste de isolamento no BANCO (RLS e permissões), sem Docker e sem Supabase.
+//
+//   npm run testar-rls
+//
+// Sobe um Postgres dentro do Node (PGlite), simula o mínimo do Supabase (server/sql/teste/
+// supabase_simulado.sql), aplica TODAS as migrações de supabase/migrations em ordem e confere,
+// como anon, como dois empresários de contas diferentes e como superadmin, que ninguém vê nem
+// altera o que não é seu.
+//
+// Não substitui o teste completo (npm run testar-isolamento), que roda contra o Supabase local de
+// verdade, com login e com a API. Serve para pegar erro de RLS cedo, a cada migração nova.
+import { PGlite } from '@electric-sql/pglite'
+import { readdir, readFile } from 'node:fs/promises'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const RAIZ_SERVER = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const RAIZ_PROJETO = path.resolve(RAIZ_SERVER, '..')
+const PASTA_MIGRACOES = path.join(RAIZ_PROJETO, 'supabase', 'migrations')
+
+interface Resultado {
+  grupo: string
+  descricao: string
+  ok: boolean
+  detalhe: string
+}
+const resultados: Resultado[] = []
+
+function registrar(grupo: string, descricao: string, ok: boolean, detalhe = '') {
+  resultados.push({ grupo, descricao, ok, detalhe })
+}
+
+type Quem = { papel: 'anon' } | { papel: 'authenticated'; usuario: string }
+
+async function main() {
+  const db = new PGlite()
+
+  // -------------------------------------------------------------------------
+  // Preparação: Supabase simulado + migrações
+  // -------------------------------------------------------------------------
+
+  await db.exec(await readFile(path.join(RAIZ_SERVER, 'sql', 'teste', 'supabase_simulado.sql'), 'utf8'))
+
+  const migracoes = (await readdir(PASTA_MIGRACOES)).filter((nome) => nome.endsWith('.sql')).sort()
+  if (migracoes.length === 0) throw new Error('Nenhuma migração em supabase/migrations.')
+  for (const nome of migracoes) {
+    try {
+      await db.exec(await readFile(path.join(PASTA_MIGRACOES, nome), 'utf8'))
+    } catch (err) {
+      throw new Error(`A migração ${nome} falhou: ${(err as Error).message}`)
+    }
+  }
+  console.log(`Migrações aplicadas: ${migracoes.length}\n`)
+
+  /** Roda uma consulta como anon ou como um usuário logado, dentro de uma transação desfeita no fim. */
+  async function como<T = Record<string, unknown>>(quem: Quem, sql: string, parametros: unknown[] = []) {
+    return db.transaction(async (tx) => {
+      const claims = quem.papel === 'authenticated' ? JSON.stringify({ sub: quem.usuario, role: 'authenticated' }) : ''
+      await tx.query(`SELECT set_config('request.jwt.claims', $1, true)`, [claims])
+      await tx.exec(`SET LOCAL ROLE ${quem.papel}`)
+      const resultado = await tx.query<T>(sql, parametros)
+      // Desfaz sempre: cada verificação parte do mesmo estado
+      await tx.rollback()
+      return resultado
+    })
+  }
+
+  /** Igual a como(), mas grava (para montar o cenário). */
+  async function comoGravando<T = Record<string, unknown>>(quem: Quem, sql: string, parametros: unknown[] = []) {
+    return db.transaction(async (tx) => {
+      const claims = quem.papel === 'authenticated' ? JSON.stringify({ sub: quem.usuario, role: 'authenticated' }) : ''
+      await tx.query(`SELECT set_config('request.jwt.claims', $1, true)`, [claims])
+      await tx.exec(`SET LOCAL ROLE ${quem.papel}`)
+      return tx.query<T>(sql, parametros)
+    })
+  }
+
+  /** A operação precisa ser recusada com erro. */
+  async function esperarErro(grupo: string, descricao: string, quem: Quem, sql: string, parametros: unknown[] = []) {
+    try {
+      await como(quem, sql, parametros)
+      registrar(grupo, descricao, false, 'foi ACEITO')
+    } catch (err) {
+      registrar(grupo, descricao, true, `recusado (${(err as Error).message.slice(0, 70)})`)
+    }
+  }
+
+  /** A operação não pode alcançar nenhuma linha (erro também vale). */
+  async function esperarNada(grupo: string, descricao: string, quem: Quem, sql: string, parametros: unknown[] = []) {
+    try {
+      const { rows, affectedRows } = await como(quem, sql, parametros)
+      const alcancadas = Math.max(rows.length, affectedRows ?? 0)
+      registrar(grupo, descricao, alcancadas === 0, `${alcancadas} linha(s)`)
+    } catch (err) {
+      registrar(grupo, descricao, true, `recusado (${(err as Error).message.slice(0, 70)})`)
+    }
+  }
+
+  /** A consulta precisa devolver exatamente N linhas. */
+  async function esperarLinhas(grupo: string, descricao: string, quem: Quem, esperado: number, sql: string, parametros: unknown[] = []) {
+    try {
+      const { rows, affectedRows } = await como(quem, sql, parametros)
+      const linhas = rows.length > 0 ? rows.length : (affectedRows ?? 0)
+      registrar(grupo, descricao, linhas === esperado, `${linhas} linha(s), esperado ${esperado}`)
+    } catch (err) {
+      registrar(grupo, descricao, false, `ERRO: ${(err as Error).message.slice(0, 70)}`)
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Cenário: empresários A e B (contas diferentes), um usuário sem conta e o superadmin
+  // -------------------------------------------------------------------------
+
+  const usuarios = await db.query<{ id: string; email: string }>(`
+    INSERT INTO auth.users (email, raw_user_meta_data) VALUES
+      ('a@teste.local', '{"nome":"Empresário A"}'),
+      ('b@teste.local', '{"nome":"Empresário B"}'),
+      ('semconta@teste.local', '{}'),
+      ('super@teste.local', '{"nome":"Superadmin"}')
+    RETURNING id, email`)
+  const id = (email: string) => usuarios.rows.find((u) => u.email === email)!.id
+  const A: Quem = { papel: 'authenticated', usuario: id('a@teste.local') }
+  const B: Quem = { papel: 'authenticated', usuario: id('b@teste.local') }
+  const semConta: Quem = { papel: 'authenticated', usuario: id('semconta@teste.local') }
+  const superadmin: Quem = { papel: 'authenticated', usuario: id('super@teste.local') }
+  const anon: Quem = { papel: 'anon' }
+
+  const perfis = await db.query<{ total: number }>('SELECT count(*)::int AS total FROM public.perfis')
+  registrar('Cadastro', 'todo usuário novo ganha um perfil', perfis.rows[0].total === 4, `${perfis.rows[0].total} perfis`)
+
+  // O superadmin só pode ser marcado direto no banco (aqui, como dono do banco)
+  await db.query('UPDATE public.perfis SET eh_superadmin = true WHERE id = $1', [id('super@teste.local')])
+
+  const negocioA = (await comoGravando<{ id: string }>(A, `SELECT public.criar_conta('Conta A', 'Escola A', 'escola-idiomas', 'Lençóis Paulista') AS id`)).rows[0].id
+  const negocioB = (await comoGravando<{ id: string }>(B, `SELECT public.criar_conta('Conta B', 'Clínica B', 'odonto-estetica', 'Bauru') AS id`)).rows[0].id
+  const contaDe = async (negocio: string) =>
+    (await db.query<{ conta_id: string }>('SELECT conta_id FROM public.negocios WHERE id = $1', [negocio])).rows[0].conta_id
+  const contaA = await contaDe(negocioA)
+  const contaB = await contaDe(negocioB)
+
+  // -------------------------------------------------------------------------
+  // Sem login (anon)
+  // -------------------------------------------------------------------------
+
+  for (const tabela of ['perfis', 'contas', 'membros', 'negocios']) {
+    await esperarErro('Sem login', `não lê ${tabela}`, anon, `SELECT * FROM public.${tabela}`)
+  }
+  await esperarErro('Sem login', 'não cria conta', anon, `SELECT public.criar_conta('X', 'Y')`)
+  await esperarErro('Sem login', 'não chama eh_superadmin()', anon, 'SELECT public.eh_superadmin()')
+
+  // -------------------------------------------------------------------------
+  // Leitura entre contas
+  // -------------------------------------------------------------------------
+
+  await esperarLinhas('Leitura', 'A vê só o próprio negócio', A, 1, 'SELECT id FROM public.negocios')
+  await esperarNada('Leitura', 'A não vê o negócio de B pelo id', A, 'SELECT id FROM public.negocios WHERE id = $1', [negocioB])
+  await esperarLinhas('Leitura', 'A vê só a própria conta', A, 1, 'SELECT id FROM public.contas')
+  await esperarNada('Leitura', 'A não vê a conta de B', A, 'SELECT id FROM public.contas WHERE id = $1', [contaB])
+  await esperarLinhas('Leitura', 'A vê só os membros da própria conta', A, 1, 'SELECT usuario_id FROM public.membros')
+  await esperarLinhas('Leitura', 'A vê só o próprio perfil', A, 1, 'SELECT id FROM public.perfis')
+  await esperarLinhas('Leitura', 'B vê só o próprio negócio', B, 1, 'SELECT id FROM public.negocios')
+  await esperarNada('Leitura', 'usuário sem conta não vê negócio nenhum', semConta, 'SELECT id FROM public.negocios')
+  {
+    const { rows } = await como<{ sim: boolean }>(A, 'SELECT public.acessa_negocio($1) AS sim', [negocioB])
+    registrar('Leitura', 'acessa_negocio() nega o negócio de outra conta', rows[0].sim === false, String(rows[0].sim))
+  }
+  {
+    const { rows } = await como<{ sim: boolean }>(A, 'SELECT public.acessa_negocio($1) AS sim', [negocioA])
+    registrar('Leitura', 'acessa_negocio() libera o próprio negócio', rows[0].sim === true, String(rows[0].sim))
+  }
+
+  // -------------------------------------------------------------------------
+  // Escrita entre contas
+  // -------------------------------------------------------------------------
+
+  await esperarNada('Escrita', 'A não altera o negócio de B', A, `UPDATE public.negocios SET nome = 'invadido' WHERE id = $1`, [negocioB])
+  await esperarNada('Escrita', 'A não altera a conta de B', A, `UPDATE public.contas SET nome = 'invadido' WHERE id = $1`, [contaB])
+  await esperarNada('Escrita', 'A não altera o perfil de B', A, `UPDATE public.perfis SET nome = 'invadido' WHERE id = $1`, [B.papel === 'authenticated' ? B.usuario : ''])
+  await esperarErro('Escrita', 'A não apaga o negócio de B', A, 'DELETE FROM public.negocios WHERE id = $1', [negocioB])
+  await esperarErro('Escrita', 'A não apaga a própria conta pelo painel', A, 'DELETE FROM public.contas WHERE id = $1', [contaA])
+  await esperarErro('Escrita', 'A não move o próprio negócio para a conta de B', A, 'UPDATE public.negocios SET conta_id = $1 WHERE id = $2', [contaB, negocioA])
+  await esperarErro('Escrita', 'A não cria negócio na conta de B (INSERT direto)', A, `INSERT INTO public.negocios (conta_id, nome) VALUES ($1, 'intruso')`, [contaB])
+  await esperarErro('Escrita', 'A não cria negócio nem na própria conta (INSERT direto)', A, `INSERT INTO public.negocios (conta_id, nome) VALUES ($1, 'extra')`, [contaA])
+  await esperarErro('Escrita', 'A não se coloca como membro da conta de B', A, 'INSERT INTO public.membros (conta_id, usuario_id) VALUES ($1, $2)', [contaB, A.papel === 'authenticated' ? A.usuario : ''])
+  await esperarErro('Escrita', 'A não cria conta por INSERT direto', A, `INSERT INTO public.contas (nome) VALUES ('paralela')`)
+  await esperarErro('Escrita', 'A não se promove a superadmin', A, 'UPDATE public.perfis SET eh_superadmin = true WHERE id = auth.uid()')
+  await esperarErro('Escrita', 'A não cria uma segunda conta (MVP: 1 por usuário)', A, `SELECT public.criar_conta('Outra', 'Outro negócio')`)
+  await esperarErro('Escrita', 'nicho fora do formato é recusado', semConta, `SELECT public.criar_conta('C', 'N', 'Nicho Inválido!')`)
+
+  // O que o dono PODE fazer
+  await esperarLinhas('Escrita', 'A altera o próprio negócio', A, 1, `UPDATE public.negocios SET nome = 'Escola A (novo nome)', modo_operacao = 'gerenciador' WHERE id = $1`, [negocioA])
+  await esperarLinhas('Escrita', 'A altera o próprio perfil', A, 1, `UPDATE public.perfis SET nome = 'Novo nome' WHERE id = auth.uid()`)
+  await esperarLinhas('Escrita', 'usuário sem conta consegue criar a sua', semConta, 1, `SELECT public.criar_conta('Conta C', 'Negócio C') AS id`)
+
+  {
+    const { rows } = await db.query<{ nome: string }>('SELECT nome FROM public.negocios WHERE id = $1', [negocioB])
+    registrar('Escrita', 'o negócio de B continua intacto', rows[0].nome === 'Clínica B', rows[0].nome)
+  }
+
+  // -------------------------------------------------------------------------
+  // Superadmin
+  // -------------------------------------------------------------------------
+
+  await esperarLinhas('Superadmin', 'lê os negócios de todas as contas', superadmin, 2, 'SELECT id FROM public.negocios')
+  await esperarLinhas('Superadmin', 'lê todas as contas', superadmin, 2, 'SELECT id FROM public.contas')
+  await esperarNada('Superadmin', 'não altera negócio de cliente pelo painel', superadmin, `UPDATE public.negocios SET nome = 'x' WHERE id = $1`, [negocioA])
+
+  // -------------------------------------------------------------------------
+  // Relatório
+  // -------------------------------------------------------------------------
+
+  await db.close()
+
+  let grupoAtual = ''
+  for (const r of resultados) {
+    if (r.grupo !== grupoAtual) {
+      grupoAtual = r.grupo
+      console.log(`\n${r.grupo}`)
+    }
+    console.log(`  ${r.ok ? 'ok   ' : 'FALHA'} ${r.descricao}${r.detalhe ? `  (${r.detalhe})` : ''}`)
+  }
+  const falhas = resultados.filter((r) => !r.ok).length
+  console.log(`\n${resultados.length - falhas} de ${resultados.length} verificações passaram.`)
+  if (falhas > 0) process.exit(1)
+}
+
+main().catch((err) => {
+  console.error(`\nFalhou: ${(err as Error).message}`)
+  process.exit(1)
+})

@@ -73,8 +73,8 @@ Atualizado em 06/12/2026 com `Awake/Preços2026.txt` e o site. O mapa (versão 2
 
 ### C. Projeto
 
-16. **Nome do produto e domínio** (pode ser provisório).
-17. **Criar um projeto novo no Supabase** para a ferramenta (e um de teste), quando formos começar a etapa 1.
+16. ~~Nome do produto~~ **Sinergyia** (definido em 06/12/2026). Domínio ainda em aberto.
+17. **Máquina nova:** instalar Docker Desktop e Supabase CLI (passo a passo no `README.md`). O projeto Supabase na nuvem fica para o uso real.
 
 ---
 
@@ -84,7 +84,10 @@ Reorganizado em 06/12/2026: a ferramenta começa agora, em paralelo com a sua pe
 
 **Trilha da ferramenta (Claude)**
 
-1. **Etapa 1 (núcleo):** criar o projeto (mesma estrutura de pastas do 7converte: `web/` e `server/`), Supabase, login, conta → negócio, RLS e teste de isolamento. Depende dos itens 16 e 17 das pendências e do caminho do projeto 7converte.
+1. **Etapa 1 (núcleo): código pronto em 06/12/2026, falta rodar com o Supabase local.**
+   - Feito: estrutura `web/` + `server/` no padrão do 7converte; migração do núcleo (`supabase/migrations/20261206120000_nucleo.sql`: perfis, contas, membros, negócios, RLS, `criar_conta()`); API (`/health`, `/eu`); painel (entrar, criar acesso, recuperar senha, cadastro do negócio, tela inicial); `npm run testar-rls` (**37 de 37 passando**, sem Docker); `npm run testar-isolamento` (escrito, **ainda não rodado**).
+   - Falta, **na máquina nova**: instalar Docker Desktop + Supabase CLI, seguir o `README.md` ("Rodar na máquina"), rodar `npm run testar-isolamento` e testar o painel no navegador.
+   - Decidido: desenvolvimento e testes no **Supabase local** (o plano gratuito já tem 2 projetos ativos: 7-converte-teste e JULIA). O projeto na nuvem será criado na organização paga (≈ US$ 10/mês) só quando a Awake for usar de verdade.
 2. **Etapa 2:** anamnese por blocos (perguntas editáveis, cadastro de serviços) e mapa com versões. Testar com a Awake.
 3. **Fechar a etapa 0 antes da etapa 3:** levantar nas **fontes oficiais** as regras de publicidade do CFO, do CFBM e da profissão de esteticista (mais CONAR e CDC), além dos limites de atuação de cada profissão, e escrever `base-conhecimento/nichos/odonto-estetica.md`, citando a fonte e a data de cada regra.
 4. **Etapa 3:** gerador com **referências em texto** (link + ficha), validação, conformidade por serviço e registro de custo. Primeira grade real da Awake.

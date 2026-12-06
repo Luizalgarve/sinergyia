@@ -1,0 +1,54 @@
+# Sinergyia
+
+Ferramenta de criativos: diagnostica o negócio e o mercado antes de escrever e entrega criativos por nível de consciência (C1, C2, C3), fugindo dos ângulos saturados do nicho. Especificação em `ESPECIFICACAO_MVP.md`; situação e próximos passos em `PROXIMOS_PASSOS.md`.
+
+## Estrutura
+
+| Pasta | O que tem |
+|---|---|
+| `web/` | Painel: React, Vite, TypeScript, Tailwind |
+| `server/` | API: Node, Express, TypeScript (Render) |
+| `supabase/migrations/` | Banco: tabelas, funções e regras de isolamento (RLS), em ordem |
+| `base-conhecimento/` | Método, nichos e mapas (a "inteligência" do gerador) |
+| `referencias/` | Fichas de referências de anúncios de qualquer nicho |
+| `testes/` | Grades de criativos geradas à mão para validar a qualidade |
+
+Mesma estrutura do 7converte (workspaces `web` e `server`). A diferença: o banco fica em `supabase/migrations`, o padrão do Supabase CLI, para rodar o Supabase local.
+
+## Rodar na máquina (primeira vez)
+
+1. **Pré-requisitos:** Node 22 ou mais novo, Git, [Docker Desktop](https://www.docker.com/products/docker-desktop/) (no Windows, com WSL2) e o [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started).
+2. **Código:**
+   ```
+   git clone https://github.com/Luizalgarve/sinergyia.git
+   cd sinergyia
+   npm install
+   ```
+3. **Supabase local** (com o Docker Desktop aberto):
+   ```
+   supabase init        (só na primeira vez: cria o supabase/config.toml; não mexe nas migrações)
+   supabase start       (sobe banco, login e arquivos; aplica as migrações)
+   ```
+   No fim, o comando mostra a **API URL**, a **anon key** e a **service_role key**.
+4. **Variáveis de ambiente:** copie `server/.env.example` para `server/.env` e `web/.env.example` para `web/.env.local`, e preencha com os valores do passo 3. A service_role key vai **só** no `server/.env`.
+5. **Rodar:** `npm run dev` (painel em http://localhost:5173, API em http://localhost:3333).
+
+Para recriar o banco do zero (apaga os dados locais e reaplica as migrações): `supabase db reset`.
+
+## Testes
+
+| Comando | O que confere | Precisa de |
+|---|---|---|
+| `npm run testar-rls` | Isolamento no banco: RLS, permissões e funções, simulando o Supabase num Postgres dentro do Node | Nada (sem Docker) |
+| `npm run testar-isolamento` | O mesmo com login de verdade e pela API | Supabase local rodando e `server/.env` preenchido |
+| `npm run typecheck` | Tipos do painel e da API | Nada |
+
+Toda migração nova precisa passar no `testar-rls` antes de ir para o Git.
+
+## Regras do banco
+
+- Toda tabela de dados de um negócio tem `negocio_id` e RLS com `public.acessa_negocio(negocio_id)`.
+- Sem login (anon), nenhuma tabela é acessível.
+- Contas e membros só nascem pela função `criar_conta()`.
+- As permissões de UPDATE são dadas por coluna: o usuário nunca muda dono, conta ou papel.
+- O superadmin só lê pelo painel; ações dele passam pela API.
