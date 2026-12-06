@@ -27,3 +27,6 @@ referencias/arquivos/*
 Thumbs.db
 *.log
 .claude/
+
+# Prompts montados pelo testar-gerador --salvar
+testes/saida/

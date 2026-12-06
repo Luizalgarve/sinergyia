@@ -30,7 +30,7 @@ Mesma estrutura do 7converte (workspaces `web` e `server`). A diferença: o banc
    supabase start       (sobe banco, login e arquivos; aplica as migrações)
    ```
    No fim, o comando mostra a **API URL**, a **anon key** e a **service_role key**.
-4. **Variáveis de ambiente:** copie `server/.env.example` para `server/.env` e `web/.env.example` para `web/.env.local`, e preencha com os valores do passo 3. A service_role key vai **só** no `server/.env`.
+4. **Variáveis de ambiente:** copie `server/.env.example` para `server/.env` e `web/.env.example` para `web/.env.local`, e preencha com os valores do passo 3. A service_role key vai **só** no `server/.env`. Para o gerador, crie uma chave em [console.anthropic.com](https://console.anthropic.com) e ponha em `ANTHROPIC_API_KEY` no `server/.env` (cada geração custa, em média, de US$ 0,30 a 0,50).
 5. **Rodar:** `npm run dev` (painel em http://localhost:5173, API em http://localhost:3333).
 
 Para recriar o banco do zero (apaga os dados locais e reaplica as migrações): `supabase db reset`.
@@ -41,7 +41,8 @@ Para testar com dados reais: `npm run importar-awake -- <email> <senha>` preench
 
 | Comando | O que confere | Precisa de |
 |---|---|---|
-| `npm run testar-rls` | Isolamento no banco (RLS, permissões e funções) das etapas 1 e 2, simulando o Supabase num Postgres dentro do Node, e confere o arquivo de teste da Awake: 85 verificações | Nada (sem Docker) |
+| `npm run testar-rls` | Isolamento no banco (RLS, permissões e funções) das etapas 1 e 2, simulando o Supabase num Postgres dentro do Node, e confere o arquivo de teste da Awake: 121 verificações (etapas 1 a 3) | Nada (sem Docker) |
+| `npm run testar-gerador` | Prompt, composição da grade, checagem automática e custo do gerador, com o mapa real da Awake, **sem chamar a IA** (custo zero). Com `-- --salvar`, grava os prompts em `testes/saida/` para leitura | Nada (sem Docker) |
 | `npm run testar-isolamento` | O mesmo com login de verdade e pela API | Supabase local rodando e `server/.env` preenchido |
 | `npm run typecheck` | Tipos do painel e da API | Nada |
 
@@ -55,5 +56,6 @@ Toda migração nova precisa passar no `testar-rls` antes de ir para o Git.
 - As permissões de UPDATE são dadas por coluna: o usuário nunca muda dono, conta ou papel.
 - O superadmin lê os dados dos clientes, mas não os altera pelo painel. Ele escreve só na base global (blocos e perguntas da anamnese).
 - Respostas e versões do mapa só são gravadas pelas funções `salvar_resposta()` e `publicar_mapa()`.
+- Gerações só nascem por `iniciar_geracao()` (acesso, mapa publicado, uma por vez, até 20 por dia). Criativos e custo de IA só são gravados pela API; o cliente muda apenas a situação do criativo. O custo (`uso_ia`) só o superadmin vê.
 
 Observação: sem o `web/.env.local`, o `npm run build` do painel gera um pacote quase vazio (o Vite descarta o código depois da checagem das chaves do Supabase). Para o build valer, as variáveis precisam estar definidas.

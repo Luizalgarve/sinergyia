@@ -337,6 +337,89 @@ async function main() {
   }
 
   // -------------------------------------------------------------------------
+  // Etapa 3: referências
+  // -------------------------------------------------------------------------
+
+  const criarRef = `INSERT INTO public.referencias (negocio_id, link, plataforma, nicho_origem, ficha)
+    VALUES ($1, $2, 'instagram', 'culinária', '{"ideia_central":"erro comum + correção em 3 passos"}') RETURNING id`
+  const refA = (await comoGravando<{ id: string }>(A, criarRef, [negocioA, 'https://www.instagram.com/reel/abc'])).rows[0].id
+  const refB = (await comoGravando<{ id: string }>(B, criarRef, [negocioB, 'https://www.instagram.com/reel/xyz'])).rows[0].id
+  registrar('Referências', 'A e B cadastram as próprias referências', Boolean(refA && refB))
+  await esperarNada('Referências', 'B não lê as referências de A', B, 'SELECT id FROM public.referencias WHERE id = $1', [refA])
+  await esperarErro('Referências', 'B não cria referência no negócio de A', B, criarRef, [negocioA, 'https://x.com/1'])
+  await esperarNada('Referências', 'B não altera referência de A', B, `UPDATE public.referencias SET observacao = 'x' WHERE id = $1`, [refA])
+  await esperarNada('Referências', 'B não apaga referência de A', B, 'DELETE FROM public.referencias WHERE id = $1', [refA])
+  await esperarErro('Referências', 'A não move a referência para o negócio de B', A, 'UPDATE public.referencias SET negocio_id = $2 WHERE id = $1', [refA, negocioB])
+  await esperarErro('Referências', 'link precisa ser http(s)', A, criarRef, [negocioA, 'javascript:alert(1)'])
+  await esperarLinhas('Referências', 'A edita a própria referência', A, 1, `UPDATE public.referencias SET observacao = 'boa' WHERE id = $1`, [refA])
+  await esperarLinhas('Referências', 'superadmin lê as referências de A', superadmin, 1, 'SELECT id FROM public.referencias WHERE id = $1', [refA])
+  await esperarNada('Referências', 'sem login não lê referências', anon, 'SELECT id FROM public.referencias')
+
+  // -------------------------------------------------------------------------
+  // Etapa 3: gerações, criativos e custo
+  // -------------------------------------------------------------------------
+
+  const iniciar = 'SELECT public.iniciar_geracao($1, $2, $3::jsonb) AS id'
+  await esperarErro('Gerações', 'B não inicia geração sem mapa publicado', B, iniciar, [negocioB, 'ciclo', '{}'])
+  await esperarErro('Gerações', 'A não inicia geração no negócio de B', A, iniciar, [negocioB, 'ciclo', '{}'])
+  await esperarErro('Gerações', 'sem login não inicia geração', anon, iniciar, [negocioA, 'ciclo', '{}'])
+  await esperarErro('Gerações', 'tipo inválido é recusado', A, iniciar, [negocioA, 'tudo', '{}'])
+  await esperarErro('Gerações', 'pedido pontual vazio é recusado', A, iniciar, [negocioA, 'pontual', '{"texto":"  "}'])
+  await esperarErro('Gerações', 'A não usa referência de B', A, iniciar, [negocioA, 'ciclo', JSON.stringify({ referencias: [refB] })])
+  await esperarErro('Gerações', 'referência com id inválido é recusada', A, iniciar, [negocioA, 'ciclo', '{"referencias":["nao-e-uuid"]}'])
+  await esperarErro('Gerações', 'A não cria geração por INSERT direto', A,
+    `INSERT INTO public.geracoes (negocio_id, mapa_id, mapa_versao, tipo, modo_operacao) SELECT $1, id, versao, 'ciclo', 'organico' FROM public.mapas WHERE negocio_id = $1 LIMIT 1`, [negocioA])
+
+  const geracaoA = (await comoGravando<{ id: string }>(A, iniciar, [negocioA, 'ciclo', JSON.stringify({ referencias: [refA] })])).rows[0].id
+  {
+    const { rows } = await db.query<{ mapa_versao: number; situacao: string; criado_por: string }>('SELECT mapa_versao, situacao, criado_por FROM public.geracoes WHERE id = $1', [geracaoA])
+    registrar('Gerações', 'a geração usa a versão mais recente do mapa', rows[0]?.mapa_versao === 2, `versão ${rows[0]?.mapa_versao}`)
+    registrar('Gerações', 'a geração nasce "processando" e com o autor', rows[0]?.situacao === 'processando' && rows[0]?.criado_por === A.usuario)
+  }
+  await esperarErro('Gerações', 'uma geração por vez no mesmo negócio', A, iniciar, [negocioA, 'fura_filas', '{}'])
+  await esperarNada('Gerações', 'B não lê as gerações de A', B, 'SELECT id FROM public.geracoes WHERE id = $1', [geracaoA])
+  await esperarErro('Gerações', 'A não marca a própria geração como concluída', A, `UPDATE public.geracoes SET situacao = 'concluida' WHERE id = $1`, [geracaoA])
+
+  // A API (service_role; aqui, o dono do banco) conclui a geração e grava os criativos e o custo
+  await db.query(`UPDATE public.geracoes SET situacao = 'concluida', concluido_em = now(), custo_estimado_usd = 0.12 WHERE id = $1`, [geracaoA])
+  const criativoA = (await db.query<{ id: string }>(
+    `INSERT INTO public.criativos (geracao_id, negocio_id, ordem, nivel, formato, perfil, angulo, conteudo)
+     VALUES ($1, $2, 1, 'C1', 'por que', 'profissional', 'memória de nomes', '{"headline":"x"}') RETURNING id`,
+    [geracaoA, negocioA],
+  )).rows[0].id
+  await db.query(`INSERT INTO public.uso_ia (negocio_id, geracao_id, servico, modelo, custo_estimado_usd) VALUES ($1, $2, 'geracao', 'claude-opus-5-5', 0.12)`, [negocioA, geracaoA])
+
+  await esperarLinhas('Criativos', 'A lê os próprios criativos', A, 1, 'SELECT id FROM public.criativos WHERE negocio_id = $1', [negocioA])
+  await esperarNada('Criativos', 'B não lê os criativos de A', B, 'SELECT id FROM public.criativos WHERE id = $1', [criativoA])
+  await esperarLinhas('Criativos', 'A aprova o próprio criativo', A, 1, `UPDATE public.criativos SET situacao = 'aprovado' WHERE id = $1`, [criativoA])
+  await esperarErro('Criativos', 'situação inválida é recusada', A, `UPDATE public.criativos SET situacao = 'viral' WHERE id = $1`, [criativoA])
+  await esperarErro('Criativos', 'A não reescreve o conteúdo do criativo', A, `UPDATE public.criativos SET conteudo = '{}' WHERE id = $1`, [criativoA])
+  await esperarErro('Criativos', 'A não apaga criativo', A, 'DELETE FROM public.criativos WHERE id = $1', [criativoA])
+  await esperarErro('Criativos', 'A não cria criativo por INSERT direto', A,
+    `INSERT INTO public.criativos (geracao_id, negocio_id, ordem, nivel, formato, perfil, angulo, conteudo) VALUES ($1, $2, 9, 'C1', 'x', 'x', 'x', '{}')`, [geracaoA, negocioA])
+  await esperarNada('Criativos', 'B não aprova criativo de A', B, `UPDATE public.criativos SET situacao = 'aprovado' WHERE id = $1`, [criativoA])
+
+  await esperarNada('Custo', 'A não vê o custo de IA (só o superadmin)', A, 'SELECT id FROM public.uso_ia')
+  await esperarLinhas('Custo', 'superadmin vê o custo de IA', superadmin, 1, 'SELECT id FROM public.uso_ia WHERE negocio_id = $1', [negocioA])
+  await esperarErro('Custo', 'A não grava custo', A, `INSERT INTO public.uso_ia (negocio_id, servico, modelo) VALUES ($1, 'x', 'x')`, [negocioA])
+
+  // Depois de concluída, A pode iniciar outra; uma geração presa há mais de 15 min é dada como falha
+  const geracaoA2 = (await comoGravando<{ id: string }>(A, iniciar, [negocioA, 'fura_filas', '{}'])).rows[0].id
+  await db.query(`UPDATE public.geracoes SET criado_em = now() - interval '20 minutes' WHERE id = $1`, [geracaoA2])
+  await esperarLinhas('Gerações', 'geração presa há 15 min não bloqueia a próxima', A, 1, iniciar, [negocioA, 'pontual', '{"texto":"objeção de preço"}'])
+
+  // Limite diário: 20 por negócio
+  await db.query(`UPDATE public.geracoes SET situacao = 'concluida' WHERE negocio_id = $1`, [negocioA])
+  await db.query(
+    `INSERT INTO public.geracoes (negocio_id, mapa_id, mapa_versao, tipo, modo_operacao, situacao)
+     SELECT $1, m.id, m.versao, 'ciclo', 'organico', 'concluida' FROM public.mapas m, generate_series(1, 18)
+     WHERE m.negocio_id = $1 AND m.versao = 2`,
+    [negocioA],
+  )
+  await esperarErro('Gerações', 'no máximo 20 gerações por dia', A, iniciar, [negocioA, 'ciclo', '{}'])
+  await db.query(`DELETE FROM public.geracoes WHERE negocio_id = $1 AND id NOT IN ($2, $3)`, [negocioA, geracaoA, geracaoA2])
+
+  // -------------------------------------------------------------------------
   // Dados de teste da Awake (testes/anamnese-awake.json): as chaves e os tipos batem com as
   // perguntas? Grava tudo pelo mesmo caminho do painel e publica o mapa
   // -------------------------------------------------------------------------

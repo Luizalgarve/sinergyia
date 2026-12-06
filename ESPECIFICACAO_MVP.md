@@ -219,10 +219,10 @@ Todas as tabelas de negócio têm `negocio_id`, com RLS isolando cada negócio, 
 | `provas` | Na etapa 2, são perguntas do tipo "lista" da anamnese (bloco 7: provas e casos, com "real" e "autorizada"). Vira tabela própria quando houver envio de arquivo |
 | `referencias` | Negócio, link, plataforma, nicho de origem, origem da ficha (manual ou análise automática), ficha (JSON: gancho, formato, emoção, ideia central, por que funcionou, números visíveis), arquivo (temporário), status da análise, data de apagamento |
 | `geracoes` | Negócio, versão do mapa usada, tipo, pedido, ciclo, custo |
-| `ciclos` | Negócio, início, fim previsto, status |
+| `ciclos` | Negócio, início, fim previsto, status. **Vem na etapa 4** (na etapa 3, cada geração é um ciclo) |
 | `criativos` | Geração, ciclo, serviço(s) anunciado(s), nível, formato, perfil, ângulo, motivo, conteúdo (JSON), alertas de conformidade, status |
 | `resultados` | Criativo, período, valor, métricas (JSON), classificação |
-| `base_regras` | Escopo (método, nicho ou conselho), nicho, conselho, título, texto, fonte, versão, ativa |
+| `base_regras` | Escopo (método, nicho ou conselho), nicho, conselho, título, texto, fonte, versão, ativa. **Na etapa 3, as regras ficam nos arquivos de `base-conhecimento/` (versionados no Git) e a checagem automática fica no código; a tabela vem quando o superadmin precisar editar regras pelo painel** |
 | `uso_ia` | Negócio, geração ou referência, serviço, modelo, quantidade, custo estimado, data |
 
 ---
@@ -259,6 +259,6 @@ O gerador já nasce aceitando referências em texto (mudança de 06/12/2026), po
 
 - Nome do produto e domínio (subdomínio de `7converte.com.br` ou domínio próprio?).
 - Painel na Vercel (como o 7converte) ou na Hostinger?
-- Escolha dos modelos de IA e do serviço de transcrição (decidir na etapa 3, conferindo preços atuais).
+- ~~Escolha do modelo de IA~~ Decidido em 06/12/2026: Claude Opus 5.5 para o gerador; checagem de conformidade em código. O serviço de transcrição fica para a etapa 5.
 - Prazo de apagamento dos arquivos de referência.
 - ~~Profissionais que atuam na clínica piloto~~ Respondido em 06/12/2026: dentista, biomédico e esteticista, no mesmo negócio (ver seção 6).

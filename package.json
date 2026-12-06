@@ -15,7 +15,8 @@
     "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace web",
     "testar-rls": "npm run testar-rls --workspace server",
     "testar-isolamento": "npm run testar-isolamento --workspace server",
-    "importar-awake": "npm run importar-awake --workspace server --"
+    "importar-awake": "npm run importar-awake --workspace server --",
+    "testar-gerador": "npm run testar-gerador --workspace server --"
   },
   "devDependencies": {
     "concurrently": "^10.0.5"

@@ -3,6 +3,7 @@ import express, { type NextFunction, type Request, type Response } from 'express
 
 import { env } from './config/env.js'
 import { euRouter } from './routes/eu.js'
+import { geracoesRouter } from './routes/geracoes.js'
 import { healthRouter } from './routes/health.js'
 
 export function createApp() {
@@ -18,6 +19,7 @@ export function createApp() {
 
   app.use('/health', healthRouter)
   app.use('/eu', euRouter)
+  app.use('/negocios', geracoesRouter)
 
   // Erros não tratados viram JSON (o painel exibe o campo "erro"). Em produção, o detalhe
   // (mensagens do banco, nomes de tabelas e regras) fica só no log do servidor

@@ -5,7 +5,9 @@ import { AuthScreen } from './components/auth/AuthScreen'
 import { PerguntasEditor } from './components/base/PerguntasEditor'
 import { CriarConta } from './components/conta/CriarConta'
 import { Inicio } from './components/conta/Inicio'
+import { Gerador } from './components/gerador/Gerador'
 import { Mapa } from './components/mapa/Mapa'
+import { Referencias } from './components/referencias/Referencias'
 import { Botao } from './components/ui/Botao'
 import { Cartao } from './components/ui/Cartao'
 import { useAuth } from './hooks/useAuth'
@@ -17,6 +19,8 @@ type Tela =
   | { nome: 'anamnese'; negocio: Negocio }
   | { nome: 'mapa'; negocio: Negocio }
   | { nome: 'perguntas' }
+  | { nome: 'gerador'; negocio: Negocio }
+  | { nome: 'referencias'; negocio: Negocio; voltarPara: 'inicio' | 'gerador' }
 
 export default function App() {
   const { session, carregando } = useAuth()
@@ -61,6 +65,22 @@ export default function App() {
       )
     case 'mapa':
       return <Mapa negocio={tela.negocio} aoVoltar={voltar} aoEditar={() => setTela({ nome: 'anamnese', negocio: tela.negocio })} />
+    case 'gerador':
+      return (
+        <Gerador
+          negocio={tela.negocio}
+          aoVoltar={voltar}
+          aoAbrirMapa={() => setTela({ nome: 'mapa', negocio: tela.negocio })}
+          aoAbrirReferencias={() => setTela({ nome: 'referencias', negocio: tela.negocio, voltarPara: 'gerador' })}
+        />
+      )
+    case 'referencias':
+      return (
+        <Referencias
+          negocio={tela.negocio}
+          aoVoltar={tela.voltarPara === 'gerador' ? () => setTela({ nome: 'gerador', negocio: tela.negocio }) : voltar}
+        />
+      )
     case 'perguntas':
       return eu.ehSuperadmin ? <PerguntasEditor aoVoltar={voltar} /> : null
     default:
@@ -69,6 +89,8 @@ export default function App() {
           eu={eu}
           aoAbrirAnamnese={(negocio) => setTela({ nome: 'anamnese', negocio })}
           aoAbrirMapa={(negocio) => setTela({ nome: 'mapa', negocio })}
+          aoAbrirGerador={(negocio) => setTela({ nome: 'gerador', negocio })}
+          aoAbrirReferencias={(negocio) => setTela({ nome: 'referencias', negocio, voltarPara: 'inicio' })}
           aoAbrirPerguntas={() => setTela({ nome: 'perguntas' })}
         />
       )

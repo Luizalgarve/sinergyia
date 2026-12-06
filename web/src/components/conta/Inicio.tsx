@@ -11,10 +11,12 @@ interface Props {
   eu: Eu
   aoAbrirAnamnese: (negocio: Negocio) => void
   aoAbrirMapa: (negocio: Negocio) => void
+  aoAbrirGerador: (negocio: Negocio) => void
+  aoAbrirReferencias: (negocio: Negocio) => void
   aoAbrirPerguntas: () => void
 }
 
-export function Inicio({ eu, aoAbrirAnamnese, aoAbrirMapa, aoAbrirPerguntas }: Props) {
+export function Inicio({ eu, aoAbrirAnamnese, aoAbrirMapa, aoAbrirGerador, aoAbrirReferencias, aoAbrirPerguntas }: Props) {
   return (
     <div className="mx-auto max-w-3xl p-6">
       <header className="flex items-center justify-between">
@@ -49,6 +51,12 @@ export function Inicio({ eu, aoAbrirAnamnese, aoAbrirMapa, aoAbrirPerguntas }: P
               </button>
               <button type="button" onClick={() => aoAbrirMapa(negocio)} className="rounded-lg border border-border px-4 py-2 text-sm hover:border-accent">
                 Mapa do negócio
+              </button>
+              <button type="button" onClick={() => aoAbrirGerador(negocio)} className="rounded-lg border border-border px-4 py-2 text-sm hover:border-accent">
+                Gerador
+              </button>
+              <button type="button" onClick={() => aoAbrirReferencias(negocio)} className="rounded-lg border border-border px-4 py-2 text-sm hover:border-accent">
+                Referências
               </button>
             </div>
           </article>
