@@ -66,6 +66,7 @@ Atualizado em 06/12/2026 com `Awake/Preços2026.txt` e o site. O mapa (versão 2
 10. Cores e fontes da marca; 2 ou 3 detalhes da aula que encantam.
 11. ~~Qual Instagram impulsiona os anúncios; verba mensal~~ Respondido em 06/12/2026: @awakeyourenglishnow; cerca de R$ 1.000 por mês (ciclo de 14 dias, 12 a 13 turbinadas por mês).
 11a. **Nivelamento** (06/12/2026): as turmas são de iniciantes; só nivela quem já estudou além do ensino regular. "Grupos montados pelo nivelamento" saiu do mapa. Validar as propostas no lugar: chamada por perfil (diagnóstico de 60 segundos ou WhatsApp para iniciantes; nivelamento para quem já estudou) e o diferencial "turma de iniciantes: todo mundo começando junto". Decidir também se parte da verba vai para o Gerenciador.
+11b. **[IDEIA, a desenvolver] Nivelamento diferenciado no formato "Game Time"** (06/12/2026). Inspiração: a seção "Game Time" dos livros Kids da Awake (jogos que exigem inglês; ver `MKT Awake/Revisoes/Revisao_Kids_A1.md` e `A2.md`). A ideia é transformar o nivelamento (ou a chamada para quem está começando) numa experiência de jogo, em vez de prova. Falta definir: para quem (iniciantes, quem já estudou ou os dois), formato (online, presencial, no WhatsApp), o que mede e como o resultado aparece (ligação com o FluencyScore?). Se sair, pode virar a chamada para ação dos criativos e um diferencial que nenhum concorrente local tem.
 12. Outro perfil que a escola não quer atender.
 
 ### B. Clínica piloto (para o nicho de odonto e estética, depois da Awake)

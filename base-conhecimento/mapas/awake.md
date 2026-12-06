@@ -111,6 +111,7 @@ Comparação com a estimativa da escola (40 a 48 meses no 2x, 24 a 26 no intensi
 1. **Tornar especial (chamada principal), por perfil** [VALIDAR]:
    - **Iniciante (a maioria):** não precisa de nivelamento (confirmado em 06/12/2026). Chamada: o **diagnóstico de 60 segundos** do site ou conversa direta no WhatsApp.
    - **Quem já estudou além do ensino regular:** **nivelamento online gratuito**, com resultado na hora, que indica a turma certa e o plano de evolução.
+   - [IDEIA PENDENTE] Nivelamento diferenciado no formato "Game Time" (como nos livros Kids). Ver `PROXIMOS_PASSOS.md`, item 11b. Não usar nos criativos até existir.
 2. **Dinheiro (sem desconto):** não há isenção nem desconto na inscrição (decidido em 06/12/2026). O argumento de dinheiro é de **valor**: material próprio incluso nas turmas de adultos, inscrição única de R$ 50, e o intensivo com custo por aula menor.
 3. **Escassez real (só no fechamento):** cada turma tem **10 a 11 vagas**. O número só aparece nos criativos **quando as vagas estiverem acabando**, com a contagem verdadeira. Fora disso, não falar de vagas. "Turmas pequenas" e "vagas limitadas" estão na lista de saturados do nicho (N-IDI-SAT).
    - ✘ **"Grupos montados pelo nivelamento" não vale** (06/12/2026): as turmas são de iniciantes, e só nivela quem já estudou inglês além do ensino regular.
