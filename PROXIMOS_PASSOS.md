@@ -2,7 +2,7 @@
 
 ## Onde paramos em 06/12/2026
 
-A especificação está escrita e a base de conhecimento tem o método e o nicho de idiomas prontos. A primeira grade manual da Awake foi gerada e avaliada: os fura-filas reprovaram no "teste da bolha", que virou regra (M-C1-03a), e o novo fura-fila C (nomes) está pronto para avaliação. **Decidido: começar a ferramenta agora (etapa 1)**, enquanto você pesquisa referências de outros nichos. O nicho de odontologia e estética fica para antes da etapa 3.
+A especificação está escrita e a base de conhecimento tem o método e o nicho de idiomas prontos. A primeira grade manual da Awake foi gerada e avaliada: os fura-filas reprovaram no "teste da bolha", que virou regra (M-C1-03a), e o novo fura-fila C (nomes) está pronto para avaliação. **Decidido: começar a ferramenta agora (etapa 1)**, enquanto você pesquisa referências de outros nichos. O nicho de odontologia e estética foi escrito em 06/12/2026 (conformidade com fonte oficial; perfis e ângulos ficam para a anamnese da clínica).
 
 ### Arquivos desta pasta
 
@@ -12,6 +12,7 @@ A especificação está escrita e a base de conhecimento tem o método e o nicho
 | `base-conhecimento/README.md` | Como a base é organizada (método → nicho → mapa) e convenção dos códigos de regra |
 | `base-conhecimento/metodo.md` | Regras gerais: diagnóstico, grade C1–C3, formatos, diversidade, oferta, marca, canais, provas, métricas, Turbinar, conformidade |
 | `base-conhecimento/nichos/escola-idiomas.md` | Nicho de idiomas: perfis, objeções, ângulos saturados, formatos gastos, oportunidades, cuidados |
+| `base-conhecimento/nichos/odonto-estetica.md` | Nicho da clínica (dentista, biomédico, esteticista): regras de publicidade de cada conselho com fonte, limites de atuação, regra mais restritiva e efeito em C1/C2/C3 |
 | `base-conhecimento/mapas/awake.md` | Mapa de teste da Awake English, com os itens [PENDENTE] |
 | `testes/grade-01-awake.md` | Primeira grade manual da Awake (06/12/2026): 3 fura-filas + 4 posts C2/C3, calendário e guia Turbinar, para avaliação |
 | `referencias/` | Referências de anúncios de qualquer nicho: `README.md` (como guardar e onde procurar), `_modelo.md` (ficha) e `arquivos/` (gravações de tela e prints) |
@@ -70,11 +71,17 @@ Atualizado em 06/12/2026 com `Awake/Preços2026.txt` e o site. O mapa (versão 2
 13. ~~Quais profissionais atuam~~ Respondido: dentista, biomédico e esteticista no mesmo negócio.
 14. **Lista de serviços e pacotes**, com quem executa cada um (ex.: "harmonização: dentista ou biomédico?"). Isso define qual regra vale para cada criativo.
 15. Confirmar a clínica como piloto.
+16. **Achado que muda a oferta da clínica:** para dentista e biomédico, o anúncio **não pode** ter preço, forma de pagamento, desconto, "grátis" nem pacote promocional (CFO e CFBM). Num criativo da clínica ou de pacote com dentista ou biomédico, vale a regra mais restritiva. Só serviço exclusivo de esteticista pode mostrar preço.
+17. **Biomédico:** a Res. CFBM 304/2019 limita o biomédico esteta às substâncias **dispensadas de prescrição médica**. Confirmar com o responsável técnico quais procedimentos a clínica anuncia com biomédico (toxina, preenchedores, bioestimuladores).
+18. **Imagens de pacientes:** "antes e depois" do biomédico exige legendas fixas e TCLE; o do dentista, só do profissional que executou, com TCLE e sem imagem do procedimento em andamento. A clínica tem TCLE de imagem?
+19. [VERIFICAR] Nova redação do art. 44, XIV, do Código de Ética Odontológica (Res. CFO-271/2025): o site do CFO não abriu. Até lá, desconto é tratado como proibido para dentista.
+20. [VERIFICAR] Res. CFO-198/2019 (harmonização orofacial) e as regras atuais sobre injetáveis por biomédicos, antes de anunciar esses serviços.
+21. [VERIFICAR] Vigência da RDC 96/2008 da Anvisa (proíbe anunciar ao público medicamento de venda sob prescrição; base para não citar marca de toxina).
 
 ### C. Projeto
 
-16. ~~Nome do produto~~ **Sinergyia** (definido em 06/12/2026). Domínio ainda em aberto.
-17. **Máquina nova:** instalar Docker Desktop e Supabase CLI (passo a passo no `README.md`). O projeto Supabase na nuvem fica para o uso real.
+22. ~~Nome do produto~~ **Sinergyia** (definido em 06/12/2026). Domínio ainda em aberto.
+23. **Máquina nova:** instalar Docker Desktop e Supabase CLI (passo a passo no `README.md`). O projeto Supabase na nuvem fica para o uso real.
 
 ---
 
@@ -92,7 +99,7 @@ Reorganizado em 06/12/2026: a ferramenta começa agora, em paralelo com a sua pe
    - Feito: migrações `20261207120000_anamnese_mapa.sql` (blocos, perguntas versionadas, respostas, serviços, mapas, `salvar_resposta()`, `publicar_mapa()`) e `20261207120100_anamnese_perguntas_iniciais.sql` (10 blocos e 47 perguntas; o bloco "Perfil do dono" está desativado); telas da anamnese por blocos (salvamento automático, progresso por bloco, serviços com quem executa no nicho de saúde), do mapa (publicar versão, ver versões, lista de lacunas) e o editor de perguntas do superadmin. `npm run testar-rls`: **83 de 83**.
    - Falta, na máquina nova: rodar `npm run importar-awake -- <email> <senha>` (preenche a anamnese da Awake a partir de `testes/anamnese-awake.json` e publica o mapa), abrir o painel e conferir. No teste sem Docker, as 32 respostas do arquivo são aceitas e o mapa sai sem lacuna obrigatória.
    - Fica para a etapa 3 (com a IA): perguntas de acompanhamento quando a resposta é vaga e o alerta de oferta frágil.
-3. **Fechar a etapa 0 antes da etapa 3:** levantar nas **fontes oficiais** as regras de publicidade do CFO, do CFBM e da profissão de esteticista (mais CONAR e CDC), além dos limites de atuação de cada profissão, e escrever `base-conhecimento/nichos/odonto-estetica.md`, citando a fonte e a data de cada regra.
+3. **Etapa 0 do nicho da clínica: escrita em 06/12/2026** (`base-conhecimento/nichos/odonto-estetica.md`). Regras de publicidade do CFO (Código de Ética e Res. 196/2019), do CFBM (Código de Ética 330/2020 e Res. 304/2019) e da Lei 13.643/2018 (esteticista), lidas no texto oficial, com artigo e fonte em cada regra, a tabela da regra mais restritiva para a clínica e o efeito em C1, C2 e C3. Faltam os itens [VERIFICAR] da lista B (19 a 21). Perfis, objeções e ângulos saturados da clínica ficam para a anamnese dela.
 4. **Etapa 3:** gerador com **referências em texto** (link + ficha), validação, conformidade por serviço e registro de custo. Primeira grade real da Awake.
 5. **Etapas 4 a 6:** biblioteca e resultados; análise automática de vídeo das referências; piloto da clínica.
 
