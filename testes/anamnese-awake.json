@@ -1,0 +1,117 @@
+{
+  "_sobre": "Anamnese de teste da Awake English, transcrita de base-conhecimento/mapas/awake.md (v2.1, 06/12/2026). Usada por: npm run importar-awake (Supabase local) e npm run testar-rls (confere se as chaves e os tipos batem com as perguntas). Itens ainda pendentes ficam sem resposta, para aparecerem como lacunas no mapa.",
+  "negocio": {
+    "nome": "Awake English",
+    "nicho": "escola-idiomas",
+    "cidade": "Lençóis Paulista/SP",
+    "modo_operacao": "organico_turbinar"
+  },
+  "servicos": [
+    {
+      "nome": "Turma presencial 2x por semana (Awake Activation)",
+      "descricao": "Adultos e jovens. Segunda e quarta, 18h–18h50, ou sábado, 08h–09h50 (uma aula de 1h50). Pacote de 12 meses, material incluso."
+    },
+    {
+      "nome": "Turma presencial 4x por semana, intensivo (Awake Activation)",
+      "descricao": "Adultos e jovens. Segunda a quinta, 07h–07h50 ou 18h–18h50. Pacote de 12 meses, material incluso."
+    },
+    {
+      "nome": "Aulas VIP (individuais)",
+      "descricao": "Presencial ou online, 1x, 2x ou 3x por semana. Pacote de 12 meses."
+    },
+    {
+      "nome": "Kids/Teens (Activation English)",
+      "descricao": "A partir de 6 anos. Sem horários definidos para 2027: não anunciar até haver turma."
+    }
+  ],
+  "respostas": {
+    "quem_e_voce": "Escola de inglês em Lençóis Paulista/SP desde 2012, no mesmo endereço e com o mesmo dono (Luiz A.). Teve os nomes Beyond (2012–2018), Get it Academy (até 2021) e Awake. Usava o método Callan; hoje tem método próprio, o Método de Ativação AWAKE (Activation, Word Association, Automatic Thinking, Knowledge Embedding, Expression), com material próprio do A1 ao C2. Nos criativos, usar \"desde 2012\".",
+    "o_que_resolve": "Na Awake você usa o inglês desde as primeiras etapas, no tempo que cabe na sua semana, e acompanha a sua evolução a cada avaliação. (Para quem já estudou e trava: \"Você estudou inglês por anos e ainda trava na hora de falar? Na Awake você treina o que faltou: puxar a frase na hora, com gente do seu nível, 2 vezes por semana.\")",
+    "para_quem_e": "Adultos profissionais (foco), jovens, iniciantes (a maioria dos alunos) e quem já estudou inglês por anos e trava na hora de falar. Crianças a partir de 6 anos, mas sem turma kids aberta para 2027 por enquanto.",
+    "para_quem_nao_e": "Crianças com menos de 6 anos. Quem trabalha em turnos incompatíveis com os horários (07h, 18h ou sábado de manhã).",
+    "por_que_voce": "Desde 2012, no mesmo endereço, com o dono presente. Método e material próprios (A1 a C2). FluencyScore: avaliação em 6 eixos (Fluency, Vocabulary, Pronunciation, Grammar, Confidence, Speed), com evolução visível para o aluno. Nivelamento online com resultado imediato e diagnóstico gratuito de 60 segundos no site. Vídeos de alunos falando inglês nas atividades (o concorrente principal tem só depoimento escrito).",
+    "narrativa": "Ideia central: \"Você não aprende inglês. Você o desperta.\" O problema não é falta de conhecimento, é falta de ativação. Contraponto: o curso tradicional (tradução mental, gramática, foco no erro). Tom: \"você\", frases curtas, energia de manifesto, sem promessa milagrosa (\"não prometemos milagres em 30 dias, prometemos progressão estruturada\"). Nos anúncios, não usar \"neurociência\" ou \"PNL\" como prova nem como promessa.",
+    "tipo_servico": "pessoa",
+    "perfis_publico": [
+      {
+        "nome": "Profissional liberal",
+        "quem_e": "Engenheiro, contador, advogado, arquiteto, nutricionista, dentista. Agenda cheia; parte tem filhos pequenos e reveza o cuidado com o cônjuge.",
+        "quem_decide": "Ele mesmo",
+        "gatilho": "Congresso, cliente ou paciente estrangeiro, material técnico, viagem em família. Prefere sábado ou 2x por semana.",
+        "consciencia": "sente",
+        "metrica": ""
+      },
+      {
+        "nome": "Já estudou e trava",
+        "quem_e": "Estudou anos em outros cursos, entende mas não fala, traduz na cabeça.",
+        "quem_decide": "Ele mesmo",
+        "gatilho": "Uma situação em que precisou falar e travou (reunião, viagem, entrevista).",
+        "consciencia": "compara",
+        "metrica": ""
+      },
+      {
+        "nome": "Urgência ou prazo",
+        "quem_e": "Trabalha em multinacional ou tem reunião em inglês, promoção, congresso, viagem ou exame marcado.",
+        "quem_decide": "Ele mesmo (às vezes a empresa)",
+        "gatilho": "Prazo concreto. Público do intensivo 4x ou do VIP.",
+        "consciencia": "compara",
+        "metrica": ""
+      },
+      {
+        "nome": "Jovem",
+        "quem_e": "Faz faculdade ou curso técnico à noite; quer se preparar para o mercado.",
+        "quem_decide": "Ele ou os pais",
+        "gatilho": "Entrada no mercado de trabalho, estágio, processo seletivo.",
+        "consciencia": "nao_percebe",
+        "metrica": ""
+      },
+      {
+        "nome": "Quem desistiu de outra escola",
+        "quem_e": "Não acredita que evoluiu, achou as aulas maçantes. Ceticismo alto.",
+        "quem_decide": "Ele mesmo",
+        "gatilho": "Frustração com a escola anterior.",
+        "consciencia": "compara",
+        "metrica": ""
+      },
+      {
+        "nome": "Exame de proficiência",
+        "quem_e": "Mestrando ou doutorando com exame de proficiência (2 a 3 por ano). Canal natural: VIP.",
+        "quem_decide": "Ele mesmo",
+        "gatilho": "Data do exame ou do edital.",
+        "consciencia": "decidido",
+        "metrica": "Nota mínima do exame"
+      }
+    ],
+    "dores": "Entende, mas trava na hora de falar. Já estudou anos e não sente que evoluiu. Não tem tempo na semana. Acha que \"inglês é tudo igual\" (aplicativo = curso).",
+    "desejos": "Resultado rápido sem \"pagar o preço\" do processo (\"se existisse uma pílula de inglês, compravam\"). Conseguir falar em situações reais: reunião, viagem, cliente estrangeiro.",
+    "objecao_preco": "Pesquisa várias escolas e quer saber o valor logo. Resposta: valor, não desconto. Material próprio incluso, inscrição única de R$ 50 e, no intensivo, custo por aula menor.",
+    "objecao_tempo": "Assusta ouvir \"48 meses do iniciante ao avançado\". Resposta: falar em marcos (primeiro livro em cerca de 8 meses no 2x ou 4 no intensivo; chegar ao B1 em cerca de 10 meses no intensivo), sempre como estimativa pelo cronograma do material. Não é faculdade: o aluno usa desde o começo e decide até onde ir.",
+    "objecao_confianca": "Insegurança com a informação, principalmente quem já se frustrou em outra escola. Resposta: evolução medida pelo FluencyScore, vídeos de alunos reais, dono presente desde 2012.",
+    "objecao_adequacao": "Horário (trabalha até tarde, turno), idade da criança. Resposta: horários de 07h, 18h e sábado; deixar claro no anúncio para não atrair quem não pode.",
+    "objecao_adiar": "",
+    "primeiro_contato": "Lê pouco no WhatsApp e pede o preço antes de entender o método.",
+    "restricoes": "Crianças com menos de 6 anos. Quem trabalha em turnos incompatíveis com os horários. Kids: sem horários para 2027 (não anunciar turma kids até haver horário; no máximo lista de espera).",
+    "onde_atende": "Presencial em Lençóis Paulista/SP (turmas em grupo). Aulas VIP também online.",
+    "precos": "Turmas de adultos (12 meses, material incluso, boleto ou cartão): 2x por semana, 12x R$ 240; intensivo 4x por semana, 12x R$ 380; inscrição única de R$ 50. VIP: 1x por semana 12x R$ 454,90; 2x 12x R$ 676,90; 3x 12x R$ 796,90; inscrição R$ 50. Kids/Teens: 12x R$ 193, inscrição R$ 50, livro A1 6x R$ 55 ou R$ 330 à vista. Valores de 2026, usados nos testes. Nos anúncios, nunca usar \"de/por\".",
+    "alavanca_dinheiro": "Sem desconto nem isenção. Argumento de valor: material próprio incluso, inscrição única de R$ 50, intensivo com custo por aula menor (≈ R$ 24 contra ≈ R$ 30 no 2x).",
+    "alavanca_escassez": "Turmas de 10 a 11 vagas; o número só aparece quando as vagas estiverem acabando, com a contagem verdadeira. Turma nova com início em fevereiro de 2027: 11/02 se fechar até lá, senão 15/02.",
+    "alavanca_especial": "Nivelamento online gratuito, com resultado na hora, que indica a turma certa e o plano de evolução.",
+    "fora_dos_anuncios": "Aula experimental: existe, mas depende da agenda da coordenação; é usada só no WhatsApp, como último recurso. Nenhum criativo oferece aula experimental.",
+    "concorrentes_locais": "Poucos. O principal é uma rede regional (4 unidades e online) com unidade na cidade. Promete: \"fala desde a primeira aula\", \"avançado em cerca de 2 anos\", \"como aprendeu português\", 100% em inglês, turmas de até 9 alunos, sem fidelidade, autoridade do fundador. Turmas infantis a partir de 8 anos. Depoimentos só escritos.",
+    "concorrentes_online": "Muitos, com guerra de preço e promessas muito repetidas.",
+    "promessas_cansadas": "\"Fluente em X meses\", \"fale desde a primeira aula\", \"aprenda como aprendeu português\", \"sem decoreba\", \"turmas pequenas\", \"vagas limitadas\", \"você entende mas trava\", \"quanto tempo leva para aprender inglês\".",
+    "seu_espaco": "Prova em vídeo de alunos falando, evolução medida (FluencyScore), método próprio com nome, nivelamento imediato, dono presente. Crianças de 6 e 7 anos (o concorrente começa aos 8), quando houver turma kids.",
+    "provas": [
+      { "descricao": "Fotos de alunos e atividades (Instagram)", "tipo": "social", "real": true, "autorizada": true, "observacao": "Alunos com contrato (cláusula de imagem). Ex-alunos: conferir um a um." },
+      { "descricao": "Vídeos de alunos falando inglês nas atividades (Instagram)", "tipo": "mecanismo", "real": true, "autorizada": true, "observacao": "Alunos com contrato. Ex-alunos: conferir um a um." },
+      { "descricao": "Depoimentos do site: RM (engenheiro de processos), CF (analista de TI sênior), BN (coordenador agronômico)", "tipo": "social", "real": true, "autorizada": true, "observacao": "Falta tempo de curso e frequência de cada um." },
+      { "descricao": "FluencyScore: evolução em 6 eixos", "tipo": "mecanismo", "real": true, "autorizada": true, "observacao": "Mostrar com dados borrados." },
+      { "descricao": "Desde 2012, mesmo endereço, mesmo dono", "tipo": "autoridade", "real": true, "autorizada": true, "observacao": "" },
+      { "descricao": "Método e material próprios (A1 a C2)", "tipo": "mecanismo", "real": true, "autorizada": true, "observacao": "" }
+    ],
+    "instagram": "@awakeyourenglishnow",
+    "canal_conversao": "whatsapp",
+    "conversao_atual": "5 a 10% no WhatsApp. Perdas frequentes por horário, turno e idade, e às vezes por preço. Leads chegam do orgânico, do tráfego pago, de visitas e de poucas indicações.",
+    "crm": "7converte"
+  }
+}

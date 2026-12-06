@@ -35,11 +35,13 @@ Mesma estrutura do 7converte (workspaces `web` e `server`). A diferença: o banc
 
 Para recriar o banco do zero (apaga os dados locais e reaplica as migrações): `supabase db reset`.
 
+Para testar com dados reais: `npm run importar-awake -- <email> <senha>` preenche a anamnese da Awake (de `testes/anamnese-awake.json`) e publica o mapa. Se o usuário não existir no Supabase local, o script cria. Depois, é só entrar no painel com o mesmo e-mail.
+
 ## Testes
 
 | Comando | O que confere | Precisa de |
 |---|---|---|
-| `npm run testar-rls` | Isolamento no banco (RLS, permissões e funções) das etapas 1 e 2, simulando o Supabase num Postgres dentro do Node: 83 verificações | Nada (sem Docker) |
+| `npm run testar-rls` | Isolamento no banco (RLS, permissões e funções) das etapas 1 e 2, simulando o Supabase num Postgres dentro do Node, e confere o arquivo de teste da Awake: 85 verificações | Nada (sem Docker) |
 | `npm run testar-isolamento` | O mesmo com login de verdade e pela API | Supabase local rodando e `server/.env` preenchido |
 | `npm run typecheck` | Tipos do painel e da API | Nada |
 

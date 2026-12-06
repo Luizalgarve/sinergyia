@@ -337,6 +337,55 @@ async function main() {
   }
 
   // -------------------------------------------------------------------------
+  // Dados de teste da Awake (testes/anamnese-awake.json): as chaves e os tipos batem com as
+  // perguntas? Grava tudo pelo mesmo caminho do painel e publica o mapa
+  // -------------------------------------------------------------------------
+
+  {
+    const dados = JSON.parse(await readFile(path.join(RAIZ_PROJETO, 'testes', 'anamnese-awake.json'), 'utf8')) as {
+      negocio: Record<string, string>
+      servicos: Record<string, string>[]
+      respostas: Record<string, unknown>
+    }
+    const idAwake = (await db.query<{ id: string }>(`INSERT INTO auth.users (email) VALUES ('awake@teste.local') RETURNING id`)).rows[0].id
+    const awake: Quem = { papel: 'authenticated', usuario: idAwake }
+    const negocioAwake = (await comoGravando<{ id: string }>(awake, `SELECT public.criar_conta($1, $1) AS id`, [dados.negocio.nome])).rows[0].id
+    await comoGravando(awake, 'UPDATE public.negocios SET nicho = $2, cidade = $3, modo_operacao = $4 WHERE id = $1', [
+      negocioAwake,
+      dados.negocio.nicho,
+      dados.negocio.cidade,
+      dados.negocio.modo_operacao,
+    ])
+    for (const [ordem, s] of dados.servicos.entries()) {
+      await comoGravando(awake, 'INSERT INTO public.servicos (negocio_id, nome, descricao, ordem) VALUES ($1, $2, $3, $4)', [negocioAwake, s.nome, s.descricao ?? null, ordem])
+    }
+    const falhasResposta: string[] = []
+    for (const [chave, valor] of Object.entries(dados.respostas)) {
+      try {
+        await comoGravando(awake, `SELECT public.salvar_resposta($1, (SELECT id FROM public.anamnese_perguntas WHERE chave = $2), $3::jsonb)`, [
+          negocioAwake,
+          chave,
+          JSON.stringify(valor),
+        ])
+      } catch (err) {
+        falhasResposta.push(`${chave}: ${(err as Error).message}`)
+      }
+    }
+    registrar('Dados da Awake', 'todas as respostas do arquivo são aceitas', falhasResposta.length === 0, falhasResposta.join(' | ') || `${Object.keys(dados.respostas).length} respostas`)
+
+    await comoGravando(awake, 'SELECT public.publicar_mapa($1, $2)', [negocioAwake, 'teste'])
+    const { rows } = await db.query<{ conteudo: { blocos: { titulo: string; perguntas: { chave: string; obrigatoria: boolean; valor: unknown }[] }[] } }>(
+      'SELECT conteudo FROM public.mapas WHERE negocio_id = $1',
+      [negocioAwake],
+    )
+    const todas = rows[0].conteudo.blocos.flatMap((b) => b.perguntas)
+    const vazia = (v: unknown) => v === null || v === '' || (Array.isArray(v) && v.length === 0)
+    const obrigatoriasVazias = todas.filter((p) => p.obrigatoria && vazia(p.valor)).map((p) => p.chave)
+    const opcionaisVazias = todas.filter((p) => !p.obrigatoria && vazia(p.valor)).map((p) => p.chave)
+    registrar('Dados da Awake', 'o mapa da Awake não tem lacuna obrigatória', obrigatoriasVazias.length === 0, obrigatoriasVazias.join(', ') || `lacunas opcionais: ${opcionaisVazias.join(', ')}`)
+  }
+
+  // -------------------------------------------------------------------------
   // Relatório
   // -------------------------------------------------------------------------
 
