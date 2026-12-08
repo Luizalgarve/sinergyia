@@ -67,6 +67,7 @@ Atualizado em 06/12/2026 com `Awake/Preços2026.txt` e o site. O mapa (versão 2
 6. "Desde 2012" no lugar de "14 anos".
 7. Kids fora da grade até haver horário para 2027.
 8. ~~Não usar "de/por"~~ Decidido: vale só o valor com desconto.
+8a. **Mecanismo único** (07/12/2026): "inglês adormecido + ativação medida" (mapa, seção 1, item 6). Confirmar se a aula é centrada no treino de puxar a frase na hora e com que frequência o aluno faz o FluencyScore e vê o resultado.
 
 **Ainda falta (complementar)**
 

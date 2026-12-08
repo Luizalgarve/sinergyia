@@ -1,6 +1,6 @@
 # Mapa do negócio: Awake English (teste)
 
-Versão 2.2, de 06/12/2026 (respostas do dono sobre turmas, verba e Instagram). Versão 2.1, de 06/12/2026. Atualizada com as respostas do dono (horário das 07h, vagas, aula experimental, preço sem "de/por"), com a tabela de preços 2026 (`Awake/Preços2026.txt`), os horários de 2027 e o site awakeenglish.com.br (lido em 06/12/2026). No produto, este conteúdo virá da anamnese e ficará no banco.
+Versão 2.3, de 07/12/2026 (proposta de mecanismo único). Versão 2.2, de 06/12/2026 (respostas do dono sobre turmas, verba e Instagram). Versão 2.1, de 06/12/2026. Atualizada com as respostas do dono (horário das 07h, vagas, aula experimental, preço sem "de/por"), com a tabela de preços 2026 (`Awake/Preços2026.txt`), os horários de 2027 e o site awakeenglish.com.br (lido em 06/12/2026). No produto, este conteúdo virá da anamnese e ficará no banco.
 
 Marcações:
 - **[PENDENTE]**: falta informação do dono.
@@ -27,6 +27,20 @@ Marcações:
    - **Encanto da entrega:** [PENDENTE: 2 ou 3 detalhes da aula que o aluno comenta ou que surpreendem.]
    - **Identidade visual:** [PENDENTE: cores e fontes da marca, ou um print do Instagram.]
    - ⚠ **Cuidado com "neurociência" e "PNL"** (M-CONF): em anúncio, não usar como prova científica nem com promessa de resultado. Usar como explicação do método ("por isso a aula funciona assim"), não como garantia.
+6. **Mecanismo único** [VALIDAR] (proposta de 07/12/2026): **"inglês adormecido + ativação medida"**.
+   - **Mecanismo do problema (por que não funcionou em outro lugar):** "Você não tem falta de inglês. O inglês que você estudou está **adormecido**: você guardou o conteúdo, mas nunca treinou **puxar a frase na hora**. Por isso entende e trava."
+   - **Mecanismo da solução (por que funciona aqui):** "Cada aula é treino de **ativação**: puxar a frase na hora, sem montar na cabeça. E a ativação é **medida**: o FluencyScore acompanha 6 eixos, entre eles **velocidade e confiança**, e não só acertos de gramática. Você vê o seu inglês acordando, avaliação após avaliação."
+   - **Síntese:** "Escola comum mede o que você sabe. A Awake treina e mede o quanto você consegue usar na hora."
+   - **Por que este:** explica o nome e a narrativa que já existem (Awake, "você desperta", Método de Ativação); a sofisticação local é média, estágio 3, que pede **mecanismo novo** (M-DIAG); passa no teste da bolha, porque nenhum concorrente local mostra evolução medida em velocidade e confiança (o principal tem só depoimento escrito); o FluencyScore é a prova do próprio mecanismo.
+   - **Por perfil:**
+     - **Já estudou e trava:** "inglês adormecido" na íntegra.
+     - **Iniciante (a maioria):** sem "adormecido", porque ainda não há inglês guardado. Usar a parte da solução: "o que você aprende já é treinado para sair na hora, e você vê isso medido desde o primeiro livro", com "turma de iniciantes: todo mundo começando junto" [VALIDAR].
+   - **Onde usar:** **C2** (o lugar do mecanismo) e como prova no **C3**. **Nunca como gancho de C1**: "entende mas trava" está em N-IDI-SAT para C1 (M-C1-03a). No online (sofisticação 4–5), preferir identificação ao mecanismo.
+   - **Conformidade (M-CONF):** sem prazo prometido e sem "neurociência" como garantia. Falar em "você acompanha a sua evolução", nunca "você vai falar em X meses".
+   - [PENDENTE] Para validar, confirmar com o dono:
+     - a aula é de fato centrada no treino de puxar a frase na hora?
+     - com que frequência o aluno faz o FluencyScore e vê o resultado? Se for raro, tirar "avaliação após avaliação".
+   - [PENDENTE] Prova mais forte: um caso real com o FluencyScore de antes e depois (liga com a pendência dos casos reais, seção 7).
 
 **Tipo de serviço:** ligado à pessoa (o dono e os teachers aparecem; M-MARCA-02).
 
@@ -127,7 +141,7 @@ Comparação com a estimativa da escola (40 a 48 meses no 2x, 24 a 26 no intensi
 - **Local:** poucos concorrentes. O principal tem unidade na cidade (rede regional com 4 unidades e online). Promessas dele: "fala desde a primeira aula", "avançado em cerca de 2 anos", "como aprendeu português", 100% em inglês, turmas de até 9 alunos, sem fidelidade, autoridade do fundador. Turmas infantis **a partir de 8 anos**. Depoimentos **só escritos**.
 - **Online:** muitos concorrentes e guerra de preço; sofisticação alta.
 - **Sofisticação:** local média; online estágio 4–5.
-- **Espaço da Awake:** prova em vídeo, evolução medida (FluencyScore), método próprio com nome, turma de iniciantes começando junto [VALIDAR], nivelamento imediato para quem já estudou, dono presente. (Crianças de 6 e 7 anos voltam a ser diferencial quando houver turma kids.)
+- **Espaço da Awake:** mecanismo único "inglês adormecido + ativação medida" [VALIDAR] (seção 1, item 6), prova em vídeo, evolução medida (FluencyScore), método próprio com nome, turma de iniciantes começando junto [VALIDAR], nivelamento imediato para quem já estudou, dono presente. (Crianças de 6 e 7 anos voltam a ser diferencial quando houver turma kids.)
 - **Tamanho de turma:** o concorrente anuncia "até 9 alunos" e a Awake tem 10 a 11. Não competir nesse ponto: falar do que a turma é (iniciantes começando juntos [VALIDAR]), sem número (exceto no fechamento de vagas).
 - **Ponto sensível:** o concorrente vende "sem fidelidade" e a Awake vende pacote de 12 meses. [VALIDAR] Não atacar o tema no anúncio; tratar no WhatsApp com o argumento da progressão estruturada.
 
