@@ -33,6 +33,14 @@ A especificação está escrita e a base de conhecimento tem o método e o nicho
 - **Modelo do gerador (06/12/2026): Claude Opus 5.5** (`claude-opus-5-5`), da Anthropic: US$ 4 por milhão de tokens de entrada, US$ 20 de saída e US$ 0,20 na leitura do cache. Escolhido por ser o mais recente da linha Opus, com o melhor preço dela. A checagem de conformidade é feita **em código** (sem segunda chamada de IA), o que barateia e deixa a regra auditável. Se o modelo recusar um pedido, a própria API refaz no modelo de reserva. O serviço de transcrição fica para a etapa 5.
 - **Subdomínio:** dá para usar um subdomínio do 7converte sem afetar o CRM nem o pedido de Tech Provider, desde que os sistemas sejam separados. A questão é de marca; o nome e o domínio ainda não foram definidos.
 - A base usa a nomenclatura do curso Andromeda (C1/C2/C3) e do Método Áureo. Material de origem: `C:\Users\getit\MeusProjetos\MKT Awake\Adromeda`.
+- **Visual do painel (07/12/2026):** o painel parte do **protótipo clicável aprovado** (https://claude.ai/artifact/1fA1Qp4G17w9Uwy9UgvSNo), feito a partir do brainstorm em `Awake/design.txt`. O que ficou definido:
+  - **Nome escrito na plataforma: Sinergy-IA.** Logo com dois círculos que se cruzam (a parte em comum preenchida) e o nome em Poppins, com o gradiente da marca.
+  - **Identidade do 7converte** (`7Converte/site/styles.css`): fundo escuro `#0a0b0d` com quadriculado de 48 px e brilhos verde e azul nos cantos; fonte Inter; destaques no gradiente **verde → azul** (`#2dfc8f → #10f0c8 → #19b8ff`), não em verde chapado; o verde puro fica só para "completo".
+  - **Menu lateral** com as funções: Negócio, Referências, Criativos, Biblioteca, Resultados.
+  - **Anamnese como mapa mental:** o negócio no centro e os blocos como nós, com progresso e "X obrigatórias faltando". Ao clicar, o bloco se abre em nós de perguntas; cada pergunta abre e fecha, com ajuda, campo, "Salvar e próxima" e "Fechar". Resposta vaga aparece em laranja, com a pergunta de acompanhamento da IA.
+  - **Barra da direita, em outro tom:** porcentagem geral, quanto falta para gerar criativos (conta só as obrigatórias), o mapa se formando ao vivo (*Em uma frase*, *Para quem é*, *Seu diferencial*), o progresso por bloco e "Publicar mapa", que só acende com as obrigatórias completas.
+  - **Criativos como funil clicável:** Topo · C1, Meio · C2, Fundo · C3, com frases simples ("Ainda não sabe que tem o problema", "Sabe do problema e compara soluções", "Pronto para comprar"). Cada parte abre formatos do nível, perguntas do nível, "como fazer" e links de referência. O funil **não obriga a escolher um nível** (a grade continua com 3 de cada) e mostra a sugestão do diagnóstico.
+  - No celular, o mapa vira lista vertical (a fazer no código).
 
 ---
 
@@ -83,7 +91,9 @@ Atualizado em 06/12/2026 com `Awake/Preços2026.txt` e o site. O mapa (versão 2
 
 ### C. Projeto
 
-22. ~~Nome do produto~~ **Sinergyia** (definido em 06/12/2026). Domínio ainda em aberto.
+22. ~~Nome do produto~~ **Sinergyia** (definido em 06/12/2026); dentro da plataforma, escrito **Sinergy-IA** (07/12/2026). Domínio ainda em aberto.
+22a. **Cores da barra de progresso** (protótipo, aba Tweaks → `coresProgresso`): escolher entre a sugestão (azul enquanto preenche, verde em 100%, laranja só para aviso) e a original (vermelho abaixo de 50%, laranja de 50% a 99%, verde em 100%).
+22b. **Formatos por nível no funil:** validar a divisão usada no protótipo (C1: fura-fila, dor e sintoma, quebra de padrão; C2: demonstrativo, comparativo, prova, objeção; C3: hard sell, urgência, prova). A especificação lista os formatos, mas não diz a que nível cada um pertence.
 23. **Máquina nova:** instalar Docker Desktop e Supabase CLI (passo a passo no `README.md`). O projeto Supabase na nuvem fica para o uso real.
 
 ---
@@ -112,7 +122,8 @@ Reorganizado em 06/12/2026: a ferramenta começa agora, em paralelo com a sua pe
    - Custo estimado por geração: cerca de 12 mil tokens de entrada e 12 a 20 mil de saída, ou seja, **US$ 0,30 a 0,50 por grade de 9** (a medir nas primeiras gerações reais: cada chamada fica registrada em `uso_ia`).
    - Falta, na máquina nova: criar a chave na Claude Console (console.anthropic.com), pôr em `server/.env` (`ANTHROPIC_API_KEY`), importar a Awake, gerar a primeira grade real e comparar com a grade manual (`testes/grade-01B-awake.md`).
    - Ficou para depois: tabela `ciclos` e anti-repetição pela classificação "ótimo" (etapa 4, com resultados); tabela `base_regras` editável pelo superadmin (por enquanto as regras ficam nos arquivos de `base-conhecimento/`, versionados no Git); perguntas de acompanhamento da anamnese.
-5. **Etapas 4 a 6:** biblioteca e resultados; análise automática de vídeo das referências; piloto da clínica.
+5. **Novo visual do painel (definido em 07/12/2026):** refazer as telas de `web/` a partir do protótipo aprovado (ver "Visual do painel" nas decisões): tokens do 7converte no Tailwind, logo Sinergy-IA, menu lateral, anamnese em mapa mental com a barra da direita, funil na tela do gerador e versão em lista para o celular. Usa os dados que já existem (blocos, perguntas, respostas, mapa), sem mudar o banco. Pode ser feito antes ou junto do primeiro teste real no Supabase local. Depende das pendências 22a e 22b.
+6. **Etapas 4 a 6:** biblioteca e resultados; análise automática de vídeo das referências; piloto da clínica.
 
 **Trilha de pesquisa e criativos (você)**
 
