@@ -92,7 +92,7 @@ Atualizado em 06/12/2026 com `Awake/Preços2026.txt` e o site. O mapa (versão 2
 ### C. Projeto
 
 22. ~~Nome do produto~~ **Sinergyia** (definido em 06/12/2026); dentro da plataforma, escrito **Sinergy-IA** (07/12/2026). Domínio ainda em aberto.
-22a. **Cores da barra de progresso** (protótipo, aba Tweaks → `coresProgresso`): escolher entre a sugestão (azul enquanto preenche, verde em 100%, laranja só para aviso) e a original (vermelho abaixo de 50%, laranja de 50% a 99%, verde em 100%).
+22a. ~~Cores da barra de progresso~~ Decidido em 07/12/2026: **as sugeridas**. Azul enquanto preenche, verde em 100% e laranja só para aviso (obrigatória faltando ou resposta vaga). Sem vermelho por porcentagem.
 22b. **Formatos por nível no funil:** validar a divisão usada no protótipo (C1: fura-fila, dor e sintoma, quebra de padrão; C2: demonstrativo, comparativo, prova, objeção; C3: hard sell, urgência, prova). A especificação lista os formatos, mas não diz a que nível cada um pertence.
 23. **Máquina nova:** instalar Docker Desktop e Supabase CLI (passo a passo no `README.md`). O projeto Supabase na nuvem fica para o uso real.
 
@@ -122,7 +122,7 @@ Reorganizado em 06/12/2026: a ferramenta começa agora, em paralelo com a sua pe
    - Custo estimado por geração: cerca de 12 mil tokens de entrada e 12 a 20 mil de saída, ou seja, **US$ 0,30 a 0,50 por grade de 9** (a medir nas primeiras gerações reais: cada chamada fica registrada em `uso_ia`).
    - Falta, na máquina nova: criar a chave na Claude Console (console.anthropic.com), pôr em `server/.env` (`ANTHROPIC_API_KEY`), importar a Awake, gerar a primeira grade real e comparar com a grade manual (`testes/grade-01B-awake.md`).
    - Ficou para depois: tabela `ciclos` e anti-repetição pela classificação "ótimo" (etapa 4, com resultados); tabela `base_regras` editável pelo superadmin (por enquanto as regras ficam nos arquivos de `base-conhecimento/`, versionados no Git); perguntas de acompanhamento da anamnese.
-5. **Novo visual do painel (definido em 07/12/2026):** refazer as telas de `web/` a partir do protótipo aprovado (ver "Visual do painel" nas decisões): tokens do 7converte no Tailwind, logo Sinergy-IA, menu lateral, anamnese em mapa mental com a barra da direita, funil na tela do gerador e versão em lista para o celular. Usa os dados que já existem (blocos, perguntas, respostas, mapa), sem mudar o banco. Pode ser feito antes ou junto do primeiro teste real no Supabase local. Depende das pendências 22a e 22b.
+5. **Novo visual do painel (definido em 07/12/2026):** refazer as telas de `web/` a partir do protótipo aprovado (ver "Visual do painel" nas decisões): tokens do 7converte no Tailwind, logo Sinergy-IA, menu lateral, anamnese em mapa mental com a barra da direita, funil na tela do gerador e versão em lista para o celular. Usa os dados que já existem (blocos, perguntas, respostas, mapa), sem mudar o banco. Pode ser feito antes ou junto do primeiro teste real no Supabase local. Depende da pendência 22b (a 22a já foi decidida: cores sugeridas).
 6. **Etapas 4 a 6:** biblioteca e resultados; análise automática de vídeo das referências; piloto da clínica.
 
 **Trilha de pesquisa e criativos (você)**
